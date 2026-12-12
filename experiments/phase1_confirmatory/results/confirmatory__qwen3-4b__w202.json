@@ -1,0 +1,830 @@
+{
+  "model_id": "Qwen/Qwen3-4B",
+  "n_params_b": 4.022468096,
+  "world_seed": 202,
+  "rank": 12,
+  "world_params": {
+    "c": [
+      1,
+      7,
+      8,
+      4,
+      4,
+      5,
+      4,
+      3,
+      2,
+      8,
+      3,
+      4,
+      4,
+      1,
+      5,
+      7
+    ],
+    "m_odd": [
+      3,
+      7,
+      7,
+      9
+    ]
+  },
+  "exp_a_baselines": {
+    "L1_P1": {
+      "B1_Oracle": {
+        "acc": 1.0,
+        "tflops": 84.608593931264
+      },
+      "B2a_FewShot_Raw": {
+        "acc": 0.0,
+        "tflops": 74.198446498816
+      },
+      "B2b_FewShot_Traces": {
+        "acc": 0.09375,
+        "tflops": 107.166595013632
+      }
+    },
+    "D2_P1_P2": {
+      "B1_Oracle": {
+        "acc": 0.0625,
+        "tflops": 173.481004044288
+      },
+      "B2a_FewShot_Raw": {
+        "acc": 0.0,
+        "tflops": 108.437694931968
+      },
+      "B2b_FewShot_Traces": {
+        "acc": 0.0,
+        "tflops": 232.957217311744
+      }
+    },
+    "D2_P2_P1": {
+      "B1_Oracle": {
+        "acc": 0.28125,
+        "tflops": 172.588016126976
+      },
+      "B2a_FewShot_Raw": {
+        "acc": 0.0,
+        "tflops": 108.630773400576
+      },
+      "B2b_FewShot_Traces": {
+        "acc": 0.0,
+        "tflops": 236.03842787328
+      }
+    },
+    "D3_P1_P3_P5": {
+      "B1_Oracle": {
+        "acc": 0.0,
+        "tflops": 191.276402900992
+      },
+      "B2a_FewShot_Raw": {
+        "acc": 0.0,
+        "tflops": 110.440884043776
+      },
+      "B2b_FewShot_Traces": {
+        "acc": 0.0,
+        "tflops": 290.132578828288
+      }
+    },
+    "D4_P1_P3_P5_P2": {
+      "B1_Oracle": {
+        "acc": 0.0,
+        "tflops": 206.722680389632
+      },
+      "B2a_FewShot_Raw": {
+        "acc": 0.0,
+        "tflops": 112.242949750784
+      },
+      "B2b_FewShot_Traces": {
+        "acc": 0.0,
+        "tflops": 356.036696113152
+      }
+    }
+  },
+  "exp_b_factorial_and_depth": {
+    "atomic": {
+      "P1": {
+        "acc_ortho": 1.0,
+        "acc_lora": 1.0,
+        "acc_replay": 1.0,
+        "compile_tf_ortho": 1606.41285881856,
+        "compile_tf_lora": 1606.41285881856,
+        "infer_tf_ortho": 40.160321470464
+      },
+      "P2": {
+        "acc_ortho": 0.96875,
+        "acc_lora": 0.875,
+        "acc_replay": 0.875,
+        "compile_tf_ortho": 1771.17315203072,
+        "compile_tf_lora": 1771.17315203072,
+        "infer_tf_ortho": 44.279328800768
+      },
+      "P3": {
+        "acc_ortho": 0.875,
+        "acc_lora": 1.0,
+        "acc_replay": 0.71875,
+        "compile_tf_ortho": 1627.00789547008,
+        "compile_tf_lora": 1627.00789547008,
+        "infer_tf_ortho": 40.675197386752
+      },
+      "P4": {
+        "acc_ortho": 0.9375,
+        "acc_lora": 0.96875,
+        "acc_replay": 0.90625,
+        "compile_tf_ortho": 1699.0905237504,
+        "compile_tf_lora": 1699.0905237504,
+        "infer_tf_ortho": 42.47726309376
+      },
+      "P5": {
+        "acc_ortho": 1.0,
+        "acc_lora": 1.0,
+        "acc_replay": 0.9375,
+        "compile_tf_ortho": 1699.0905237504,
+        "compile_tf_lora": 1699.0905237504,
+        "infer_tf_ortho": 42.47726309376
+      },
+      "P6": {
+        "acc_ortho": 0.875,
+        "acc_lora": 1.0,
+        "acc_replay": 1.0,
+        "compile_tf_ortho": 1750.5781153792,
+        "compile_tf_lora": 1750.5781153792,
+        "infer_tf_ortho": 43.76445288448
+      },
+      "P7": {
+        "acc_ortho": 1.0,
+        "acc_lora": 0.96875,
+        "acc_replay": NaN,
+        "compile_tf_ortho": 1657.90045044736,
+        "compile_tf_lora": 1657.90045044736,
+        "infer_tf_ortho": 41.447511261184
+      },
+      "P8": {
+        "acc_ortho": 1.0,
+        "acc_lora": 1.0,
+        "acc_replay": NaN,
+        "compile_tf_ortho": 1750.5781153792,
+        "compile_tf_lora": 1750.5781153792,
+        "infer_tf_ortho": 43.76445288448
+      }
+    },
+    "compositions": {
+      "D2_P1_P2": {
+        "depth": 2,
+        "F00_Add_LoRA": 0.0,
+        "F01_Add_Ortho": 0.0,
+        "F10_Gate_LoRA": 0.875,
+        "F11_Gate_Ortho": 0.9375,
+        "pred_prod_ortho": 0.96875,
+        "pred_prod_lora": 0.875,
+        "KO_noP1": 0.0,
+        "RAND": 0.0,
+        "infer_tf_F11": 84.439650271232
+      },
+      "D2_P2_P1": {
+        "depth": 2,
+        "F00_Add_LoRA": 0.0,
+        "F01_Add_Ortho": 0.0,
+        "F10_Gate_LoRA": 0.90625,
+        "F11_Gate_Ortho": 0.90625,
+        "pred_prod_ortho": 0.96875,
+        "pred_prod_lora": 0.875,
+        "KO_noP1": 0.0,
+        "RAND": NaN,
+        "infer_tf_F11": 84.439650271232
+      },
+      "D2_P3_P4": {
+        "depth": 2,
+        "F00_Add_LoRA": 0.0,
+        "F01_Add_Ortho": 0.0,
+        "F10_Gate_LoRA": 1.0,
+        "F11_Gate_Ortho": 0.84375,
+        "pred_prod_ortho": 0.8203125,
+        "pred_prod_lora": 0.96875,
+        "KO_noP1": 0.84375,
+        "RAND": NaN,
+        "infer_tf_F11": 83.216819970048
+      },
+      "D2_P4_P3": {
+        "depth": 2,
+        "F00_Add_LoRA": 0.0,
+        "F01_Add_Ortho": 0.0,
+        "F10_Gate_LoRA": 0.96875,
+        "F11_Gate_Ortho": 0.6875,
+        "pred_prod_ortho": 0.8203125,
+        "pred_prod_lora": 0.96875,
+        "KO_noP1": 0.6875,
+        "RAND": NaN,
+        "infer_tf_F11": 83.152460480512
+      },
+      "D2_P5_P6": {
+        "depth": 2,
+        "F00_Add_LoRA": 0.0,
+        "F01_Add_Ortho": 0.0,
+        "F10_Gate_LoRA": 1.0,
+        "F11_Gate_Ortho": 0.90625,
+        "pred_prod_ortho": 0.875,
+        "pred_prod_lora": 1.0,
+        "KO_noP1": 0.90625,
+        "RAND": NaN,
+        "infer_tf_F11": 86.24171597824
+      },
+      "D2_P6_P5": {
+        "depth": 2,
+        "F00_Add_LoRA": 0.0,
+        "F01_Add_Ortho": 0.0,
+        "F10_Gate_LoRA": 1.0,
+        "F11_Gate_Ortho": 0.84375,
+        "pred_prod_ortho": 0.875,
+        "pred_prod_lora": 1.0,
+        "KO_noP1": 0.84375,
+        "RAND": NaN,
+        "infer_tf_F11": 86.24171597824
+      },
+      "D3_P1_P3_P5": {
+        "depth": 3,
+        "F00_Add_LoRA": 0.0,
+        "F01_Add_Ortho": 0.0,
+        "F10_Gate_LoRA": 1.0,
+        "F11_Gate_Ortho": 0.96875,
+        "pred_prod_ortho": 0.875,
+        "pred_prod_lora": 1.0,
+        "KO_noP1": 0.0,
+        "RAND": NaN,
+        "infer_tf_F11": 123.312781950976
+      },
+      "D3_P2_P4_P6": {
+        "depth": 3,
+        "F00_Add_LoRA": 0.0,
+        "F01_Add_Ortho": 0.0,
+        "F10_Gate_LoRA": 0.96875,
+        "F11_Gate_Ortho": 0.84375,
+        "pred_prod_ortho": 0.794677734375,
+        "pred_prod_lora": 0.84765625,
+        "KO_noP1": 0.84375,
+        "RAND": NaN,
+        "infer_tf_F11": 130.521044779008
+      },
+      "D4_P1_P3_P5_P2": {
+        "depth": 4,
+        "F00_Add_LoRA": 0.0,
+        "F01_Add_Ortho": 0.0,
+        "F10_Gate_LoRA": 0.84375,
+        "F11_Gate_Ortho": 0.9375,
+        "pred_prod_ortho": 0.84765625,
+        "pred_prod_lora": 0.875,
+        "KO_noP1": 0.0,
+        "RAND": NaN,
+        "infer_tf_F11": 167.592110751744
+      },
+      "D4_P2_P4_P6_P1": {
+        "depth": 4,
+        "F00_Add_LoRA": 0.0,
+        "F01_Add_Ortho": 0.0,
+        "F10_Gate_LoRA": 0.90625,
+        "F11_Gate_Ortho": 0.75,
+        "pred_prod_ortho": 0.794677734375,
+        "pred_prod_lora": 0.84765625,
+        "KO_noP1": 0.0,
+        "RAND": NaN,
+        "infer_tf_F11": 170.681366249472
+      }
+    },
+    "compile_tf_ortho_all8": 13561.83163502592,
+    "compile_tf_lora_all8": 13561.83163502592,
+    "storage_mb_ortho_all8": 98.205696
+  },
+  "exp_b_simultaneous_interference": {
+    "K1": {
+      "Add_Ortho": 1.0,
+      "Add_LoRA": 1.0
+    },
+    "K2": {
+      "Add_Ortho": 0.0625,
+      "Add_LoRA": 0.125
+    },
+    "K4": {
+      "Add_Ortho": 0.0,
+      "Add_LoRA": 0.0
+    },
+    "K6": {
+      "Add_Ortho": 0.0,
+      "Add_LoRA": 0.0
+    },
+    "K8": {
+      "Add_Ortho": 0.0,
+      "Add_LoRA": 0.0
+    }
+  },
+  "exp_c_ic_mdl_and_g2": {
+    "L3A_Q_shift": {
+      "kind": "dep",
+      "true_chain": [
+        "P1",
+        "P2"
+      ],
+      "probe_full": {
+        "found_chain": [
+          "P1",
+          "P2"
+        ],
+        "found_chain_abs035": null,
+        "best_candidate": [
+          "P1",
+          "P2"
+        ],
+        "nll_base": 1.224208652973175,
+        "best_gain": 0.3225602010885874,
+        "best_rel_gain": 0.2634846603193021,
+        "best_wins": 5,
+        "accepted_abs035": false,
+        "accepted_rel15": true,
+        "route_gen_tokens": 63240,
+        "route_mdl_tokens": 60450,
+        "route_total_tokens": 123690,
+        "route_tokens_by_lib_size": {
+          "2": 8591,
+          "4": 31445,
+          "6": 69923,
+          "8": 123689
+        },
+        "wall_s": 136.8
+      },
+      "probe_ko_noP1": {
+        "found_chain": null,
+        "found_chain_abs035": null,
+        "best_candidate": [
+          "P3",
+          "P4"
+        ],
+        "nll_base": 1.224208652973175,
+        "best_gain": 0.04123109579086304,
+        "best_rel_gain": 0.03367979444576471,
+        "best_wins": 4,
+        "accepted_abs035": false,
+        "accepted_rel15": false,
+        "route_gen_tokens": 33538,
+        "route_mdl_tokens": 34410,
+        "route_total_tokens": 67948,
+        "route_tokens_by_lib_size": {
+          "2": 7930,
+          "4": 30126,
+          "6": 67946
+        },
+        "wall_s": 63.5
+      },
+      "curves": {
+        "F11_Lk_Raw": [
+          {
+            "n_exp": 8,
+            "ood_acc": 0.15625,
+            "marg_tflops": 1191.8331620362242
+          },
+          {
+            "n_exp": 24,
+            "ood_acc": 0.625,
+            "marg_tflops": 1785.6299023677439
+          }
+        ],
+        "B5_MatchedTTT_Scratch": [
+          {
+            "n_exp": 8,
+            "ood_acc": 0.0,
+            "marg_tflops": 1193.22493599744
+          },
+          {
+            "n_exp": 24,
+            "ood_acc": 0.0,
+            "marg_tflops": 2253.86932355072
+          }
+        ],
+        "B4_Replay_Warm": [
+          {
+            "n_exp": 8,
+            "ood_acc": 0.0,
+            "marg_tflops": 1193.22493599744
+          },
+          {
+            "n_exp": 24,
+            "ood_acc": 0.0,
+            "marg_tflops": 2253.86932355072
+          }
+        ]
+      }
+    },
+    "L3A_Q_perm": {
+      "kind": "dep",
+      "true_chain": [
+        "P3",
+        "P4"
+      ],
+      "probe_full": {
+        "found_chain": [
+          "P3",
+          "P4"
+        ],
+        "found_chain_abs035": [
+          "P3",
+          "P4"
+        ],
+        "best_candidate": [
+          "P3",
+          "P4"
+        ],
+        "nll_base": 1.2295231421788533,
+        "best_gain": 0.48423687616984046,
+        "best_rel_gain": 0.39384120522670135,
+        "best_wins": 6,
+        "accepted_abs035": true,
+        "accepted_rel15": true,
+        "route_gen_tokens": 63215,
+        "route_mdl_tokens": 60450,
+        "route_total_tokens": 123665,
+        "route_tokens_by_lib_size": {
+          "2": 8586,
+          "4": 31431,
+          "6": 69901,
+          "8": 123659
+        },
+        "wall_s": 137.9
+      },
+      "probe_ko_noP1": {
+        "found_chain": [
+          "P3",
+          "P4"
+        ],
+        "found_chain_abs035": [
+          "P3",
+          "P4"
+        ],
+        "best_candidate": [
+          "P3",
+          "P4"
+        ],
+        "nll_base": 1.2295231421788533,
+        "best_gain": 0.48423687616984046,
+        "best_rel_gain": 0.39384120522670135,
+        "best_wins": 6,
+        "accepted_abs035": true,
+        "accepted_rel15": true,
+        "route_gen_tokens": 33516,
+        "route_mdl_tokens": 34410,
+        "route_total_tokens": 67926,
+        "route_tokens_by_lib_size": {
+          "2": 7926,
+          "4": 30114,
+          "6": 67926
+        },
+        "wall_s": 63.3
+      },
+      "curves": {
+        "F11_Lk_Raw": [
+          {
+            "n_exp": 8,
+            "ood_acc": 0.0,
+            "marg_tflops": 1191.33437599232
+          },
+          {
+            "n_exp": 24,
+            "ood_acc": 0.0625,
+            "marg_tflops": 1784.471431556096
+          }
+        ],
+        "B5_MatchedTTT_Scratch": [
+          {
+            "n_exp": 8,
+            "ood_acc": 0.0,
+            "marg_tflops": 1193.22493599744
+          },
+          {
+            "n_exp": 24,
+            "ood_acc": 0.0,
+            "marg_tflops": 2253.86932355072
+          }
+        ],
+        "B4_Replay_Warm": [
+          {
+            "n_exp": 8,
+            "ood_acc": 0.0,
+            "marg_tflops": 1193.22493599744
+          },
+          {
+            "n_exp": 24,
+            "ood_acc": 0.0,
+            "marg_tflops": 2253.86932355072
+          }
+        ]
+      }
+    },
+    "L3A_Q_cond": {
+      "kind": "dep",
+      "true_chain": [
+        "P2",
+        "P5"
+      ],
+      "probe_full": {
+        "found_chain": [
+          "P2",
+          "P5"
+        ],
+        "found_chain_abs035": [
+          "P2",
+          "P5"
+        ],
+        "best_candidate": [
+          "P2",
+          "P5"
+        ],
+        "nll_base": 1.3256959319114685,
+        "best_gain": 0.4951001008351644,
+        "best_rel_gain": 0.37346429819792776,
+        "best_wins": 6,
+        "accepted_abs035": true,
+        "accepted_rel15": true,
+        "route_gen_tokens": 63216,
+        "route_mdl_tokens": 60450,
+        "route_total_tokens": 123666,
+        "route_tokens_by_lib_size": {
+          "2": 8586,
+          "4": 31434,
+          "6": 69906,
+          "8": 123666
+        },
+        "wall_s": 138.7
+      },
+      "probe_ko_noP1": null,
+      "curves": {
+        "F11_Lk_Raw": [
+          {
+            "n_exp": 8,
+            "ood_acc": 0.21875,
+            "marg_tflops": 1192.275633526784
+          },
+          {
+            "n_exp": 24,
+            "ood_acc": 0.71875,
+            "marg_tflops": 1787.2147547975678
+          }
+        ],
+        "B5_MatchedTTT_Scratch": [
+          {
+            "n_exp": 8,
+            "ood_acc": 0.0,
+            "marg_tflops": 1193.22493599744
+          },
+          {
+            "n_exp": 24,
+            "ood_acc": 0.03125,
+            "marg_tflops": 2253.86932355072
+          }
+        ],
+        "B4_Replay_Warm": [
+          {
+            "n_exp": 8,
+            "ood_acc": 0.0,
+            "marg_tflops": 1193.22493599744
+          },
+          {
+            "n_exp": 24,
+            "ood_acc": 0.0,
+            "marg_tflops": 2253.86932355072
+          }
+        ]
+      }
+    },
+    "L3B_R_sort": {
+      "kind": "orth",
+      "true_chain": null,
+      "probe_full": {
+        "found_chain": null,
+        "found_chain_abs035": null,
+        "best_candidate": [
+          "P7",
+          "P1"
+        ],
+        "nll_base": 0.8409193555514017,
+        "best_gain": -0.09361115097999573,
+        "best_rel_gain": -0.11132000989394956,
+        "best_wins": 1,
+        "accepted_abs035": false,
+        "accepted_rel15": false,
+        "route_gen_tokens": 63215,
+        "route_mdl_tokens": 60450,
+        "route_total_tokens": 123665,
+        "route_tokens_by_lib_size": {
+          "2": 8584,
+          "4": 31432,
+          "6": 69904,
+          "8": 123664
+        },
+        "wall_s": 139.2
+      },
+      "probe_ko_noP1": null,
+      "curves": {
+        "F11_Lk_Raw": [
+          {
+            "n_exp": 8,
+            "ood_acc": 0.0,
+            "marg_tflops": 1158.9856875642881
+          },
+          {
+            "n_exp": 24,
+            "ood_acc": 0.0,
+            "marg_tflops": 1689.307881340928
+          }
+        ],
+        "B5_MatchedTTT_Scratch": [
+          {
+            "n_exp": 8,
+            "ood_acc": 0.0,
+            "marg_tflops": 1193.22493599744
+          },
+          {
+            "n_exp": 24,
+            "ood_acc": 0.0625,
+            "marg_tflops": 2253.86932355072
+          }
+        ],
+        "B4_Replay_Warm": [
+          {
+            "n_exp": 8,
+            "ood_acc": 0.0,
+            "marg_tflops": 1193.22493599744
+          },
+          {
+            "n_exp": 24,
+            "ood_acc": 0.03125,
+            "marg_tflops": 2253.86932355072
+          }
+        ]
+      }
+    },
+    "L3B_R_xor": {
+      "kind": "orth",
+      "true_chain": null,
+      "probe_full": {
+        "found_chain": null,
+        "found_chain_abs035": null,
+        "best_candidate": [
+          "P2",
+          "P1"
+        ],
+        "nll_base": 1.2645475268363953,
+        "best_gain": 0.10384021202723193,
+        "best_rel_gain": 0.08211649607746738,
+        "best_wins": 6,
+        "accepted_abs035": false,
+        "accepted_rel15": false,
+        "route_gen_tokens": 63214,
+        "route_mdl_tokens": 60450,
+        "route_total_tokens": 123664,
+        "route_tokens_by_lib_size": {
+          "2": 8586,
+          "4": 31434,
+          "6": 69906,
+          "8": 123659
+        },
+        "wall_s": 138.3
+      },
+      "probe_ko_noP1": null,
+      "curves": {
+        "F11_Lk_Raw": [
+          {
+            "n_exp": 8,
+            "ood_acc": 0.0,
+            "marg_tflops": 1159.001777436672
+          },
+          {
+            "n_exp": 24,
+            "ood_acc": 0.09375,
+            "marg_tflops": 1689.3239712133118
+          }
+        ],
+        "B5_MatchedTTT_Scratch": [
+          {
+            "n_exp": 8,
+            "ood_acc": 0.0,
+            "marg_tflops": 1193.22493599744
+          },
+          {
+            "n_exp": 24,
+            "ood_acc": 0.15625,
+            "marg_tflops": 2253.86932355072
+          }
+        ],
+        "B4_Replay_Warm": [
+          {
+            "n_exp": 8,
+            "ood_acc": 0.0,
+            "marg_tflops": 1193.22493599744
+          },
+          {
+            "n_exp": 24,
+            "ood_acc": 0.0,
+            "marg_tflops": 2253.86932355072
+          }
+        ]
+      }
+    }
+  },
+  "exp_d_semcomp_hybrid": {
+    "L1_S1": {
+      "F11_Gate_Ortho": {
+        "acc": 0.84375,
+        "infer_tf": 46.290562848768
+      },
+      "B3b_ExecLib_Hybrid": {
+        "acc": 1.0,
+        "infer_tf": 25.212830025728,
+        "py_compiled": true
+      },
+      "B1_OracleText": {
+        "acc": 0.0,
+        "infer_tf": 142.75739272704
+      }
+    },
+    "L1_S2": {
+      "F11_Gate_Ortho": {
+        "acc": 0.625,
+        "infer_tf": 45.429754676224
+      },
+      "B3b_ExecLib_Hybrid": {
+        "acc": 0.0,
+        "infer_tf": 25.62312177152,
+        "py_compiled": false
+      },
+      "B1_OracleText": {
+        "acc": 0.28125,
+        "infer_tf": 127.938620261376
+      }
+    },
+    "L1_S3": {
+      "F11_Gate_Ortho": {
+        "acc": 0.40625,
+        "infer_tf": 46.362967274496
+      },
+      "B3b_ExecLib_Hybrid": {
+        "acc": 0.0,
+        "infer_tf": 24.97952687616,
+        "py_compiled": false
+      },
+      "B1_OracleText": {
+        "acc": 0.0625,
+        "infer_tf": 141.71155102208
+      }
+    },
+    "L2_S1_S2": {
+      "F11_Gate_Ortho": {
+        "acc": 0.40625,
+        "infer_tf": 92.47654152704
+      },
+      "B3b_ExecLib_Hybrid": {
+        "acc": 0.0,
+        "infer_tf": 0.0
+      }
+    },
+    "L2_S2_S1": {
+      "F11_Gate_Ortho": {
+        "acc": 0.4375,
+        "infer_tf": 91.575508673536
+      },
+      "B3b_ExecLib_Hybrid": {
+        "acc": 0.0,
+        "infer_tf": 0.0
+      }
+    },
+    "L2_S1_S3": {
+      "F11_Gate_Ortho": {
+        "acc": 0.1875,
+        "infer_tf": 92.47654152704
+      },
+      "B3b_ExecLib_Hybrid": {
+        "acc": 0.0,
+        "infer_tf": 0.0
+      }
+    },
+    "L3A_QS1": {
+      "kind": "dep",
+      "ic_mdl_gain": 0.30947850147883105,
+      "ic_mdl_rel_gain": 0.22842508735961264,
+      "ic_mdl_wins": 5,
+      "accepted_abs035": false,
+      "accepted_rel15": true,
+      "F11_Lk_Raw_n24": 0.5,
+      "B5_TTT_n24": 0.0
+    },
+    "L3B_RS1": {
+      "kind": "orth",
+      "ic_mdl_gain": -0.05145571629206347,
+      "ic_mdl_rel_gain": -0.03987624166017029,
+      "ic_mdl_wins": 2,
+      "accepted_abs035": false,
+      "accepted_rel15": false,
+      "F11_Lk_Raw_n24": 0.0,
+      "B5_TTT_n24": 0.0
+    },
+    "compile_tf_m1": 5525.294356410368,
+    "compile_tf_hybrid": 128.493720858624
+  },
+  "total_wall_s": 2773.8
+}

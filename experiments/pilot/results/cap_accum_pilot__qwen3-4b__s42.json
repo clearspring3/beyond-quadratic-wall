@@ -1,0 +1,146 @@
+{
+  "model": "Qwen/Qwen3-4B",
+  "n_params_b": 4.022468096,
+  "seed": 42,
+  "stages": {
+    "G0": {
+      "L1_P1": {
+        "B0_ZeroShot": 0.0,
+        "B1_OracleText": 1.0,
+        "B2_FewShot": 0.0
+      },
+      "L1_P2": {
+        "B0_ZeroShot": 0.0,
+        "B1_OracleText": 1.0,
+        "B2_FewShot": 0.0
+      },
+      "L2_P1_P2": {
+        "B0_ZeroShot": 0.0,
+        "B1_OracleText": 0.25,
+        "B2_FewShot": 0.0
+      },
+      "L2_P2_P1": {
+        "B0_ZeroShot": 0.0,
+        "B1_OracleText": 0.75,
+        "B2_FewShot": 0.0
+      },
+      "L2_P1_P3_P5": {
+        "B0_ZeroShot": 0.0,
+        "B1_OracleText": 0.0,
+        "B2_FewShot": 0.0
+      },
+      "L3A_Q1": {
+        "B0_ZeroShot": 0.0,
+        "B1_OracleText": 0.0,
+        "B2_FewShot": 0.0
+      },
+      "L3B_R1": {
+        "B0_ZeroShot": 0.0,
+        "B1_OracleText": 1.0,
+        "B2_FewShot": 0.0
+      }
+    },
+    "S1_atomic": {
+      "L1_P1": {
+        "M1_CompiledOp": 0.875,
+        "B6_VanillaLoRA": 0.96875,
+        "B4_Replay": 1.0,
+        "B3_ExecLib": 0.0
+      },
+      "L1_P2": {
+        "M1_CompiledOp": 1.0,
+        "B6_VanillaLoRA": 1.0,
+        "B4_Replay": 1.0,
+        "B3_ExecLib": 1.0
+      },
+      "L1_P3": {
+        "M1_CompiledOp": 0.96875,
+        "B6_VanillaLoRA": 0.96875,
+        "B4_Replay": 0.78125,
+        "B3_ExecLib": 0.0
+      },
+      "L1_P4": {
+        "M1_CompiledOp": 0.78125,
+        "B6_VanillaLoRA": 1.0,
+        "B4_Replay": 0.9375,
+        "B3_ExecLib": 0.0
+      },
+      "L1_P5": {
+        "M1_CompiledOp": 1.0,
+        "B6_VanillaLoRA": 1.0,
+        "B4_Replay": 1.0,
+        "B3_ExecLib": 0.0
+      },
+      "L1_P6": {
+        "M1_CompiledOp": 0.5625,
+        "B6_VanillaLoRA": 0.84375,
+        "B4_Replay": 0.375,
+        "B3_ExecLib": 1.0
+      }
+    },
+    "S1_b4_p1_retention": 0.96875,
+    "G1_comp": {
+      "per_family": {
+        "L2_P1_P2": {
+          "M1_CompiledOp": 1.0,
+          "B6_VanillaLoRA_Add": 0.0,
+          "B4_Replay": 0.0,
+          "B3_ExecLib": 0.0,
+          "Knockout_noP1": 0.0,
+          "RandMatched": 0.0
+        },
+        "L2_P2_P1": {
+          "M1_CompiledOp": 1.0,
+          "B6_VanillaLoRA_Add": 0.0,
+          "B4_Replay": 0.0,
+          "B3_ExecLib": 0.0,
+          "Knockout_noP1": 0.0,
+          "RandMatched": NaN
+        },
+        "L2_P3_P4": {
+          "M1_CompiledOp": 0.78125,
+          "B6_VanillaLoRA_Add": 0.0,
+          "B4_Replay": 0.0,
+          "B3_ExecLib": 0.0,
+          "Knockout_noP1": 0.78125,
+          "RandMatched": NaN
+        },
+        "L2_P4_P3": {
+          "M1_CompiledOp": 0.90625,
+          "B6_VanillaLoRA_Add": 0.0,
+          "B4_Replay": 0.0,
+          "B3_ExecLib": 0.0,
+          "Knockout_noP1": 0.90625,
+          "RandMatched": NaN
+        },
+        "L2_P5_P6": {
+          "M1_CompiledOp": 0.65625,
+          "B6_VanillaLoRA_Add": 0.0,
+          "B4_Replay": 0.0,
+          "B3_ExecLib": 0.0,
+          "Knockout_noP1": 0.65625,
+          "RandMatched": NaN
+        },
+        "L2_P6_P5": {
+          "M1_CompiledOp": 0.53125,
+          "B6_VanillaLoRA_Add": 0.0,
+          "B4_Replay": 0.0,
+          "B3_ExecLib": 0.0,
+          "Knockout_noP1": 0.53125,
+          "RandMatched": NaN
+        },
+        "L2_P1_P3_P5": {
+          "M1_CompiledOp": 0.96875,
+          "B6_VanillaLoRA_Add": 0.0,
+          "B4_Replay": 0.0,
+          "B3_ExecLib": 0.0,
+          "Knockout_noP1": 0.0,
+          "RandMatched": NaN
+        }
+      },
+      "mean_m1": 0.8348214285714286,
+      "mean_b6": 0.0,
+      "mcnemar_p": 1.0195788231247695e-56
+    }
+  }
+}

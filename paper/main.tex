@@ -1,0 +1,498 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.94in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\hypersetup{
+  pdftitle={Beyond the Quadratic Wall: Scaling Laws and Phase Boundaries for Inference-Time Capability Accumulation},
+  pdfauthor={ClearSpring},
+  pdfcreator={},
+  pdfproducer={}
+}
+\usepackage{microtype}
+\usepackage{xcolor}
+
+\newtheorem{proposition}{Proposition}
+
+\title{\textbf{Beyond the Quadratic Wall: Scaling Laws and Phase Boundaries for Inference-Time Capability Accumulation}}
+\author{ClearSpring \\ \texttt{https://github.com/clearspring3/beyond-quadratic-wall}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Can a frozen foundation model accumulate reusable computational capabilities at inference time such that acquiring capability $A$ strictly lowers the marginal compute and data required to acquire novel capability $B$? Existing evidence is largely limited to small, fixed skill banks or oracle routing, leaving open whether growing operator libraries remain \emph{self-accelerating} or inevitably become \emph{self-limiting} as library size $|L|$ scales.
+
+Across \textbf{12 independent multi-world replications} spanning two open-weight model families (\texttt{Qwen/Qwen3-4B} and \texttt{Meta-Llama-3.1-8B-Instruct}) and independently generated procedural worlds ($W=3$ per model in both Phase~1 and Phase~2), we derive and empirically test a closed-form four-regime scaling theory for modular inference-time capability accumulation, reporting falsifications and disappearance boundaries with the same prominence as positive results.
+\textbf{(1) Mechanism Falsification:} A preregistered $2\times 2$ factorial disentanglement (\texttt{Step-Gating} $\times$ \texttt{QR-Orthogonality}) falsifies parameter-space orthogonality as the driver of non-commutative composition: simultaneous additive merging collapses to $0.0\text{--}0.1\%$ overall ($0.0\text{--}2.1\%$ co-active retention at $K=2$), whereas unconstrained step-gated modular LoRA (\texttt{F10\_Gate\_LoRA}: $96.2\%\pm 1.4\%$ Qwen, $85.7\%\pm 8.4\%$ Llama) outperforms QR-orthogonalized step-gating in \textbf{6/6 worlds} ($+6.6\text{\,pp}$ pooled) and roughly \textbf{doubles} compositional depth half-life $D_{50}$ ($44.0$ vs.\ $20.1$ hops on Qwen; $12.6$ vs.\ $6.9$ on Llama).
+\textbf{(2) The Scale-Invariant Quadratic Wall:} Domain-agnostic leave-one-out in-context compression ($\Delta\mathrm{NLL}$, IC-MDL) achieves \textbf{18/18 (100\%)} Top-1 scaffold recovery ($\mathrm{AUROC}=1.000$, $0\%$ FPR) and a positive second-order specificity gap in \textbf{6/6 worlds} ($+39.6\%$ Qwen, $+41.7\%\pm 1.6\%$ Llama) at $21\text{--}23\%$ lower compute than scratch test-time training (TTT). However, exhaustive 2-hop probe routing scales quadratically ($C_{\mathrm{exh}}(|L|)=\alpha|L|^2$, $R^2=0.99987$), imposing a \textbf{model-size-invariant break-even ceiling at $|L|^*\approx 10$ operators} ($9.7$ Qwen; $10.1$ Llama) beyond which library reuse costs more than learning from scratch.
+\textbf{(3) Breaking the Wall via $O(2|L|)$ Bidirectional Amortized Routing:} Compiling paired forward/inverse operators and matching forward rollouts $O_a(x)$ against backward inversions $O_b^{-1}(y)$ through a zero-leakage InfoNCE metric (\texttt{MITM\_Learned}, $0.20$\,TF overhead) achieves exact linear routing ($R^2\ge 0.999998$): \textbf{$25.5\text{--}26.1\times$ faster} than exhaustive search at $|L|=32$ ($1{,}024$ pairs), extending $|L|^*$ \textbf{$5.4\text{--}5.7\times$} vs.\ $2\times$ Scratch TTT ($35\text{--}39$) and \textbf{$10.5\text{--}10.9\times$} vs.\ $4\times$ Scratch TTT ($122\text{--}134$). At $|L|=32$, \texttt{MITM\_Learned} recovers \textbf{$88.9\%$} unseen compositions ($100\%$ Qwen, $77.8\%$ Llama) and \textbf{$66.7\%$} branching residuals ($75.0\%$ Qwen, $58.3\%$ Llama) with \textbf{$0.0\%$ FPR}, beating $2\times/4\times$ Scratch TTT ($0.0\%$) on downstream acquisition ($46.9\%$ Qwen, $22.9\text{--}33.3\%$ Llama) at strictly lower marginal TFLOPs.
+\textbf{(4) Five Sharp Disappearance Boundaries:} Positive returns vanish under (i) \emph{opaque routing} (\texttt{TaskVec\_Opaque} $=0.0\%$ at $|L|=32$), (ii) \emph{non-invertible operators} following the exact linear law $\mathrm{Recall}\approx p_{\mathrm{inv}}\cdot\mathrm{Recall}_{100\%}$ ($72.9\%\to 41.7\%\to 4.2\%$ Qwen; $64.6\%\to 39.6\%\to 4.2\%$ Llama), (iii) \emph{perturbation-radius crowding} (\texttt{L3A\_Shift}: $54.2\%\to 33.3\%\to 8.3\%$), (iv) \emph{non-equivariance/expressivity walls} (\texttt{L3A\_Perm}: $0\%$ routing, $5\text{--}6\%$ Oracle), and (v) \emph{fidelity coupling and build amortization} ($M^*\approx 60\text{--}68/R$).
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Conventional scaling improves foundation models by increasing parameter count and pretraining compute. A fundamentally different question is whether a \emph{frozen} neural network can permanently accumulate reusable computational capabilities through inference-time experience such that the \emph{learning curve of the learning process itself} bends downward: acquiring capability $A$ measurably reduces the marginal compute and data required to acquire a genuinely new, previously unseen capability $B$.
+
+Prior work has illuminated pieces of this puzzle without resolving its scaling dynamics. In-Context Learning (ICL) and Retrieval-Augmented Generation (RAG) avoid weight updates but suffer KV-cache growth and multi-rule compositional collapse~\cite{brown2020gpt3,lewis2020rag}. Context-compression methods such as Cartridges~\cite{eyuboglu2025cartridges} and weight-space skill compilers such as OrthoCartridges~\cite{clearspring2026orthocartridges} and O-LoRA~\cite{wang2023olora} store modular knowledge, yet their composition studies focus on small banks ($N\le 8$) or simultaneous commutative blending rather than non-commutative multi-hop chaining and discovery of unknown compositions inside a growing library. Conversely, test-time training (TTT)~\cite{sun2020ttt,akyurek2024ttt} adapts to each task from scratch without cross-task accumulation, function/task vectors~\cite{todd2024functionvectors,ilharco2023taskarithmetic} transfer single linear shifts rather than deep compositional chains, and executable skill libraries~\cite{wang2023voyager,ellis2021dreamcoder} achieve exact execution only when symbolic program synthesis succeeds. Table~\ref{tab:paradigms} positions our investigation relative to these paradigms.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\caption{Positioning our study relative to existing inference-time adaptation and modular skill accumulation paradigms.}
+\label{tab:paradigms}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Paradigm} & \textbf{Storage Medium} & \textbf{Non-Commutative $D$-Hop} & \textbf{Library Discovery Cost} & \textbf{Full-Lifecycle FLOPs} & \textbf{Phase Boundaries Mapped} \\
+\midrule
+ICL / RAG~\cite{brown2020gpt3,lewis2020rag} & Prompt KV & Collapses at $D\ge 3$ & $O(|L|)$ text retrieval & Re-read every query & Context interference \\
+Scratch TTT~\cite{sun2020ttt,akyurek2024ttt} & Ephemeral weights & Single-task only & N/A (no reuse) & $C_{\mathrm{scratch}}$ per task & Zero cross-task transfer \\
+O-LoRA / Additive Merge~\cite{wang2023olora} & Orthogonal $\Delta W$ & Fails ($0.0\text{--}0.1\%$) & N/A & Single-shot merge & Co-active collapse ($K\ge 2$) \\
+ExecLib / Program Synth.~\cite{wang2023voyager,ellis2021dreamcoder} & Python code & Exact if synthesized & Symbolic search & Low if synthesized & Brittle synthesis ($2/18$ atomic) \\
+Exhaustive Neural Library (Phase~1) & Step-gated LoRA & High ($91.0\%$ pooled) & $O(|L|^2)$ probes & Wall at $|L|^*\approx 10$ & Scale-invariant quadratic wall \\
+\textbf{Amortized MITM Library (Phase~2)} & \textbf{Bidirectional LoRA} & \textbf{High ($D_{50}\le 44$)} & \textbf{$O(2|L|)$ linear} & \textbf{Wall $\to 35\text{--}134$ ops} & \textbf{5 sharp boundaries quantified} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Crucially, even if modular neural operators compose reliably at small library size, capability accumulation faces a structural paradox: \emph{as a library $|L|$ grows more capable, finding which existing operators accelerate a novel task grows harder.} If routing cost scales quadratically ($O(|L|^2)$ for 2-hop scaffolds) or if router recall collapses under library crowding, a growing capability library becomes \emph{self-limiting} rather than \emph{self-accelerating}.
+
+To test this rigorously without cherry-picking positive benchmarks, we conducted a preregistered, three-stage adversarial research program (an immutable pilot followed by two frozen 6-replication confirmatory suites totaling \textbf{12 full multi-world replications} across \texttt{Qwen/Qwen3-4B} and \texttt{Meta-Llama-3.1-8B-Instruct}). Every experimental stage treated \emph{independently generated procedural worlds} ($W=3$ per model) as the statistical unit of uncertainty rather than correlated test examples, accounted for every forward and backward FLOP across compilation, profiling, routing, and residual learning, and explicitly tested adversarial hypotheses designed to break our own method.
+
+Our contributions are fourfold:
+\begin{enumerate}
+    \item \textbf{Causal Disentanglement of Execution vs.\ Parameter Orthogonality (Phase~1):} We falsify the hypothesis that parameter-space QR-orthogonality enables non-commutative operator composition. Step-gated modular execution drives 100\% of the compositional gain, while QR-orthogonality fails under co-active merging ($0.0\text{--}2.1\%$ at $K=2$) and degrades step-gated accuracy by $-6.6$\,pp across $6/6$ worlds, halving depth half-life $D_{50}$.
+    \item \textbf{Domain-Agnostic Discovery \& the Scale-Invariant Quadratic Wall (Phase~1):} We introduce leave-one-out in-context compression ($\Delta\mathrm{NLL}$, IC-MDL), achieving 18/18 Top-1 scaffold recovery ($\mathrm{AUROC}=1.000$, $0\%$ FPR) and positive second-order transfer in $6/6$ worlds at lower compute than scratch TTT. Yet exhaustive search follows $C_{\mathrm{exh}}(|L|)=\alpha|L|^2$ ($R^2=0.99987$), imposing a model-size-invariant ceiling $|L|^*\approx 10$ operators across both 4B and 8B models.
+    \item \textbf{Breaking the Quadratic Wall with $O(2|L|)$ Bidirectional Amortized Routing (Phase~2):} We prove and empirically verify that opaque frozen-backbone routers collapse to $0\%$ at $|L|=32$ because inactive compiled LoRAs are invisible to the base model. By compiling paired forward/inverse operators and matching forward rollouts $O_a(x)$ against inverted targets $O_b^{-1}(y)$ via a zero-leakage InfoNCE-amortized metric (\texttt{MITM\_Learned}), routing scales strictly linearly ($R^2\ge 0.999998$), cutting routing cost by $25.5\text{--}26.1\times$ at $|L|=32$ ($1{,}024$ pairs), extending $|L|^*$ by $5.4\text{--}10.9\times$, and outperforming $2\times$ and $4\times$ Scratch TTT on downstream acquisition at strictly lower total marginal TFLOPs.
+    \item \textbf{Closed-Form Four-Regime Theory \& Five Disappearance Boundaries (Phase~2):} We derive and empirically verify the exact computational boundaries where positive returns vanish: opaque black-box obstruction, an exact linear invertibility phase transition ($\mathrm{Recall}\approx p_{\mathrm{inv}}\cdot\mathrm{Recall}_{100\%}$), perturbation-radius crowding (\texttt{L3A\_Shift}), non-equivariance/expressivity limits (\texttt{L3A\_Perm}), and upfront build amortization ($M^*$).
+\end{enumerate}
+
+\section{Analytical Framework: Four Regimes of Capability Accumulation}
+\label{sec:theory}
+
+Let $f_{\theta_0}$ be a frozen base transformer with $N_p$ parameters, and let $\mathcal{L}=\{O_1,\dots,O_{|L|}\}$ be a library of modular weight-space operators compiled from verified reasoning trajectories. Each operator $O_j$ has atomic out-of-distribution (OOD) execution fidelity $a_j \in [0,1]$, upfront compilation cost $C_{\mathrm{atom}}$, and single-hop inference cost $c_{\mathrm{inf}}$. When a novel task $Q$ arrives with $N$ raw input-output demonstrations $\{(x_i,y_i)\}_{i=1}^N$, the agent either (a) trains from scratch via TTT at cost $C_{\mathrm{scratch}}(N)$, or (b) invokes a router at cost $C_{\mathrm{route}}(|L|)$ to identify a reusable $D$-hop scaffold $S=(O_{j_1},\dots,O_{j_D})$, verifies whether $S$ compresses $Q$, and if accepted compiles only a lightweight residual adapter $\Delta_Q$ at cost $C_\delta(N) < C_{\mathrm{scratch}}(N)$ (falling back to scratch if rejected).
+
+\begin{proposition}[Multiplicative Compositional Depth Horizon]
+Under step-gated execution $z_t = O_{j_t}(z_{t-1})$ with independent hop errors and geometric mean atomic fidelity $\bar{a}=(\prod_{t=1}^D a_{j_t})^{1/D}$, $D$-hop OOD accuracy decays as $A(D) = \bar{a}^D$. The compositional half-life depth $D_{50}$ at which accuracy drops to $50\%$ is
+\begin{equation}
+    D_{50}(\bar{a}) = \frac{\ln(0.5)}{\ln(\bar{a})}.
+\end{equation}
+\end{proposition}
+Because $1/\ln(\bar{a})$ diverges steeply as $\bar{a}\to 1$, even a modest atomic fidelity penalty (e.g., $\bar{a}: 0.984 \to 0.966$ from imposing QR-orthogonality) cuts $D_{50}$ by more than half.
+
+\begin{proposition}[Scale-Invariant Exhaustive Quadratic Wall]
+For exhaustive 2-hop scaffold search over $|L|^2$ ordered pairs $(O_a, O_b)$, routing cost scales as $C_{\mathrm{exh}}(|L|) = \alpha |L|^2$, where $\alpha \propto N_p$ is the per-pair rollout plus verification cost. Marginal reuse saves compute over scratch learning if and only if $C_{\mathrm{exh}}(|L|) + C_\delta < C_{\mathrm{scratch}}$, giving the break-even library ceiling
+\begin{equation}
+    |L|^*_{\mathrm{exh}} = \sqrt{\frac{C_{\mathrm{scratch}} - C_\delta}{\alpha}}.
+\end{equation}
+Because $C_{\mathrm{scratch}}$, $C_\delta$, and $\alpha$ all scale linearly with backbone parameter count $N_p$, the factor $N_p$ cancels identically: \emph{$|L|^*_{\mathrm{exh}}$ is invariant to model scale.}
+\end{proposition}
+
+\begin{proposition}[Linear Break-Even Extension via Bidirectional Meet-in-the-Middle Routing]
+Suppose each operator $O_j \in \mathcal{L}$ is accompanied by a compiled inverse $O_j^{-1}$, and candidate 2-hop chains $(O_a, O_b)$ for target task $y \approx \Delta(O_b(O_a(x)))$ are scored by computing $|L|$ forward states $u_a = O_a(x)$ and $|L|$ backward states $v_b = O_b^{-1}(y)$ on $m$ probe examples, followed by lightweight metric scoring across all $|L|^2$ pairs and exact verification of only the top-$K$ candidates ($K\ll |L|^2$). Then per-task routing cost is strictly linear in $|L|$:
+\begin{equation}
+    C_{\mathrm{MITM}}(|L|) = \beta_0 + \beta_1 |L|,
+\end{equation}
+where $\beta_0$ is the constant top-$K$ verification cost and $\beta_1 \propto 2 m c_{\mathrm{inf}}$. The marginal break-even ceiling extends from quadratic to linear:
+\begin{equation}
+    |L|^*_{\mathrm{MITM}} = \frac{C_{\mathrm{scratch}} - C_\delta - \beta_0}{\beta_1},
+\end{equation}
+which remains scale-invariant in $N_p$ while multiplying the positive-return library ceiling by an order of magnitude.
+\end{proposition}
+
+\begin{proposition}[Exact Linear Invertibility Phase Transition]
+Let $p_{\mathrm{inv}} \in [0,1]$ be the fraction of invertible operators in $\mathcal{L}$, and consider uniformly sampled 2-hop target chains $(O_a, O_b)$. Because bidirectional meet-in-the-middle evaluates $O_a$ strictly in the forward direction and requires inversion \emph{only} for the second hop $O_b^{-1}(y)$, non-invertibility of $O_a$ does not prevent forward-backward matching whereas non-invertibility of $O_b$ destroys the inverse signal. Assuming homogeneous conditional recall $R_{100}$ when $O_b$ is invertible and chance-level recall $\epsilon \approx K/|L|^2 \to 0$ otherwise, expected Top-$K$ recall decays linearly with $p_{\mathrm{inv}}$:
+\begin{equation}
+    \mathrm{Recall}(p_{\mathrm{inv}}) \approx p_{\mathrm{inv}}\cdot R_{100} + (1 - p_{\mathrm{inv}})\cdot \epsilon \;\xrightarrow{|L|\gg 1}\; p_{\mathrm{inv}}\cdot R_{100}.
+\end{equation}
+\end{proposition}
+
+\begin{proposition}[Critical Recall Boundary and Full-Lifecycle Amortization Horizon]
+Let $p_{\mathrm{hit}} \in [0,1]$ denote the fraction of incoming novel tasks whose ground-truth structure is covered by $\mathcal{L}$, let $\mathrm{Recall}(|L|)$ be the router's verification-accepted recall, and define effective reuse rate $R = p_{\mathrm{hit}}\cdot \mathrm{Recall}(|L|)$. On a miss (probability $1-R$), the agent pays $C_{\mathrm{route}}(|L|) + C_{\mathrm{scratch}}$ (zero false-positive corruption provided $\mathrm{FPR}=0$). Marginal expected compute beats scratch learning if and only if
+\begin{equation}
+    \mathrm{Recall}(|L|) > \mathrm{Recall}^*(|L|) \equiv \frac{C_{\mathrm{route}}(|L|)}{p_{\mathrm{hit}}\,(C_{\mathrm{scratch}} - C_\delta)}.
+\end{equation}
+Including upfront library compilation $C_{\mathrm{build}}(|L|) = \gamma |L| C_{\mathrm{atom}} + C_{\mathrm{prof}}$ ($\gamma=1$ unidirectional, $\gamma=2$ bidirectional), total lifecycle compute $C_{\mathrm{life}}(M) = C_{\mathrm{build}} + M\,[C_{\mathrm{route}} + R C_\delta + (1-R) C_{\mathrm{scratch}}]$ achieves strict net savings over $M$ scratch tasks whenever $M > M^*$, where
+\begin{equation}
+    M^*(|L|) = \frac{C_{\mathrm{build}}(|L|)}{R\,(C_{\mathrm{scratch}} - C_\delta) - C_{\mathrm{route}}(|L|)}.
+\end{equation}
+\end{proposition}
+
+Propositions~1--5 partition inference-time capability accumulation into \textbf{four operational regimes}:
+\textbf{Regime~I (Self-Accelerating):} $\mathrm{Recall}(|L|) > \mathrm{Recall}^*(|L|)$, $\bar{a}^D$ high, residual $\Delta$ expressible, and $M > M^*$;
+\textbf{Regime~II (Routing-Limited):} $C_{\mathrm{route}}(|L|)$ exceeds reuse savings ($|L|>|L|^*_{\mathrm{exh}}\approx 10$ under exhaustive search);
+\textbf{Regime~III (Fidelity / Expressivity-Limited):} atomic error compounding ($\bar{a}^D$) or high residual complexity defeats compilation even under an oracle router;
+\textbf{Regime~IV (Opacity, Non-Invertibility \& Crowding-Limited):} router recall drops below $\mathrm{Recall}^*(|L|)$ due to adapter opacity, low $p_{\mathrm{inv}}$, or residual perturbations exceeding the router's invariance radius at high $|L|$.
+
+\section{Experimental Design and Preregistered Controls}
+\label{sec:design}
+
+All experiments followed a strict preregistered, multi-stage protocol with immutable code freezes prior to replication. An initial pilot established feasibility and was frozen untouched; all methodological upgrades were separately preregistered into two confirmatory phases:
+\begin{itemize}
+    \item \textbf{Phase~1 (Frozen Confirmatory Suite, $6$ Replications):} Two model families (\texttt{Qwen/Qwen3-4B}, $4.02$\,B parameters, 36 layers; \texttt{unsloth/Meta-Llama-}\allowbreak\texttt{3.1-8B-Instruct}, $8.03$\,B parameters, 32 layers) $\times$ $W=3$ independently generated procedural worlds (\texttt{world\_seed} $\in \{101, 202, 303\}$), covering Track~1 (\texttt{AlgoWorld}, non-commutative integer-state transformations) and Track~2 (\texttt{SemCompWorld}, semantic structured-record rules).
+    \item \textbf{Phase~2 (Frozen Amortized Router \& Phase-Boundary Suite, $6$ Replications + Opaque Diagnostic):} The same 2 model families $\times$ $W=3$ independent 40-operator worlds ($32$ bijective non-commutative primitives + $8$ non-invertible 10-to-1 primitives per world), evaluated across four nested library sizes $|L|\in\{4, 8, 16, 32\}$ ($16\to 64\to 256\to 1{,}024$ candidate 2-hop chains) and an explicit invertibility sweep $p_{\mathrm{inv}}\in\{1.0, 0.5, 0.0\}$.
+\end{itemize}
+
+\textbf{Statistical Unit and Accounting.} Every mean, standard deviation, and two-sided $95\%$ confidence interval ($t_{W-1}$ with $\mathrm{df}=2$ per model, $\mathrm{df}=5$ pooled) treats \emph{independent procedural worlds} as the unit of replication, never correlated test examples. All compute is accounted in exact model TFLOPs ($6 N_p T_{\mathrm{train}}$ for gradient updates; $2 N_p T_{\mathrm{eval}}$ for rollouts, profiling, and scoring).
+
+\textbf{Operators and Step-Gated Execution.} Each primitive $O_j$ is compiled once from verified coordinate-wise execution traces into a lightweight rank-12 LoRA adapter attached to \texttt{q\_proj, v\_proj, gate\_proj, down\_proj} across the upper half of transformer layers (base weights remain permanently frozen). Under \emph{step-gated execution} (\texttt{F10\_Gate\_LoRA}), a chain $(O_{j_1},\dots,O_{j_D})$ activates one adapter per hop, passing the verified textual state $z_t = O_{j_t}(z_{t-1})$ to the next hop. Phase~1 directly compares this against simultaneous additive weight merging (\texttt{F00\_Add\_LoRA}) and QR-orthogonalized column-space projections $B_i^\top B_j = 0$ (\texttt{F01\_Add\_Ortho}, \texttt{F11\_Gate\_Ortho}).
+
+\textbf{Domain-Agnostic IC-MDL Discovery ($\Delta\mathrm{NLL}$).} Given $m=6$ raw demonstrations $\{(x_i,y_i)\}_{i=1}^m$ of an unknown task $Q$ and a candidate scaffold $S$, we run $z_i = S(x_i)$ and measure leave-one-out in-context negative log-likelihood reduction of predicting $y_i$ from $z_i$ versus raw $x_i$:
+\begin{equation}
+    \Delta\mathrm{NLL}(S; Q) = \mathrm{NLL}_{\mathrm{base}}(y\mid x) - \mathrm{NLL}_{\mathrm{scaf}}(y\mid z), \qquad \mathrm{rel}(S;Q) = \frac{\Delta\mathrm{NLL}(S;Q)}{\mathrm{NLL}_{\mathrm{base}}(y\mid x)}.
+\end{equation}
+Crucially, $\Delta\mathrm{NLL}$ uses zero task-specific regexes or numeric heuristics and rejects orthogonal tasks with $0\%$ FPR. Following a preregistered Phase~1 audit showing that absolute thresholds (\texttt{abs035}: $\Delta\mathrm{NLL}\ge 0.35$) are diluted by deterministic bracket/comma syntax tokens, we report both \texttt{abs035} and the dimensionless relative threshold \texttt{rel15} ($\mathrm{rel}\ge 15\%$, paired wins $\ge 4/6$).
+
+\textbf{Phase~2 Sub-Quadratic Routers and Zero-Leakage Metric Amortization.} At each library snapshot $|L|\in\{4,8,16,32\}$, we evaluate four routers on balanced suites spanning unseen exact compositions (\texttt{L2\_Comp}), 1-slot conditional branches (\texttt{L3A\_Cond}, $25\%$ state perturbed), 2-slot additive shifts (\texttt{L3A\_Shift}, $50\%$ perturbed), non-equivariant coordinate permutations+complements (\texttt{L3A\_Perm}), and orthogonal controls (\texttt{L3B\_Orth}):
+\begin{enumerate}
+    \item \texttt{Random\_TopK} (null baseline) and \texttt{TaskVec\_Opaque\_Linear} (frozen-backbone difference embedding $\bar{h}(y)-\bar{h}(x)$ matched against operator signatures without executing operators);
+    \item \texttt{MITM\_CKA} (parameter-free linear centered kernel alignment~\cite{kornblith2019cka} between forward hidden states $H(O_a(x))$ and backward inverted hidden states $H(O_b^{-1}(y))$ across $m=6$ probe items);
+    \item \texttt{MITM\_Learned} (a 2-layer residual MLP metric trained via InfoNCE contrastive loss~\cite{oord2018infonce} strictly on generic single-slot random coordinate perturbations of self-play library states—zero exposure to any test family or residual rule—costing $0.20$\,TF, $<0.05\%$ of routing compute).
+\end{enumerate}
+Each router proposes its top-$K=5$ pairs, which are then audited by exact IC-MDL verification ($\mathrm{rel15}$), keeping false-positive acceptance at $0\%$.
+
+\section{Phase 1 Results: Execution vs.\ Orthogonality and the Quadratic Wall}
+\label{sec:phase1}
+
+\subsection{Falsification of Parameter-Space QR-Orthogonality}
+Table~\ref{tab:factorial} and Figure~\ref{fig:fig1} summarize the $2\times 2$ factorial disentanglement across all 10 unseen non-commutative chains ($D\in\{2,3,4\}$) and the simultaneous co-active interference stress test ($K=1\to 8$).
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\caption{Phase~1 $2\times 2$ factorial disentanglement across all 10 unseen $D\in\{2,3,4\}$ chains (world-level mean $\pm$ SD across $W=3$ independent worlds per model, $N=6$ pooled) and implied compositional half-life $D_{50}$.}
+\label{tab:factorial}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llcccc}
+\toprule
+\textbf{Arm} & \textbf{Mechanism} & \textbf{Qwen3-4B ($W=3$)} & \textbf{Llama-3.1-8B ($W=3$)} & \textbf{Pooled ($N=6$)} & \textbf{$D_{50}$ (Q / L)} \\
+\midrule
+\texttt{F00\_Add\_LoRA} & Simultaneous, Unconstrained & $0.0\%\pm 0.0\%$ & $0.0\%\pm 0.0\%$ & $0.0\%\pm 0.0\%$ & --- \\
+\texttt{F01\_Add\_Ortho} & Simultaneous, QR-Orthogonal & $0.0\%\pm 0.0\%$ & $0.1\%\pm 0.2\%$ & $0.1\%\pm 0.1\%$ & --- \\
+\texttt{F11\_Gate\_Ortho} & Step-Gated, QR-Orthogonal & $89.5\%\pm 5.3\%$ & $79.4\%\pm 4.4\%$ & $84.4\%\pm 7.0\%$ & $20.1$ / $6.9$ hops \\
+\textbf{\texttt{F10\_Gate\_LoRA}} & \textbf{Step-Gated, Unconstrained} & \textbf{$96.2\%\pm 1.4\%$} & \textbf{$85.7\%\pm 8.4\%$} & \textbf{$91.0\%\pm 7.9\%$} & \textbf{$44.0$ / $12.6$ hops} \\
+\midrule
+\multicolumn{2}{l}{Main Effect of Step-Gating (\texttt{F1*} $-$ \texttt{F0*})} & $+92.9\%\pm 3.2\%$ & $+82.5\%\pm 6.0\%$ & $+87.7\%$ & --- \\
+\multicolumn{2}{l}{Effect of QR-Orthogonality Given Gating (\texttt{F11} $-$ \texttt{F10})} & $-6.8\%\pm 4.3\%$ & $-6.4\%\pm 5.9\%$ & $-6.6\%$ & $-54\%$ / $-45\%$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\linewidth]{../figures/fig1_factorial_and_interference.png}
+\caption{\textbf{Phase~1 Mechanistic Falsification.} (a) $2\times 2$ factorial across unseen $D=2,3,4$ chains ($W=3$ worlds/model): step-gating accounts for 100\% of non-commutative composition, while QR-orthogonality hurts accuracy by $-6.6$\,pp across $6/6$ worlds and halves $D_{50}$. (b) Co-active interference stress test ($K=1\to 8$): linear column-space orthogonality ($B_i^\top B_j=0$) collapses to $0.0\text{--}2.1\%$ at $K=2$ once activations pass through nonlinear LayerNorm/MLP/attention blocks.}
+\label{fig:fig1}
+\end{figure}
+
+Three findings cleanly settle the architectural mechanism:
+\begin{enumerate}
+    \item \textbf{Step-gating drives 100\% of composition; QR-orthogonality actively hurts.} Simultaneous merging fails completely (\texttt{F00} $=0.0\%$, \texttt{F01} $=0.1\%$ pooled), and under co-active activation ($K=2$) \texttt{Add\_Ortho} collapses to $2.1\%$ (Qwen) and $0.0\%$ (Llama)---worse than unconstrained \texttt{Add\_LoRA} ($24.0\%$ / $12.5\%$)---and $0.0\%$ for all $K\ge 4$. Linear orthogonality at projection outputs cannot prevent nonlinear cross-talk in downstream layers, whereas constraining adapters to fixed orthogonal subspaces reduces atomic fidelity ($98.4\%\to 96.6\%$ Qwen; $94.7\%\to 90.5\%$ Llama), lowering step-gated composition in \textbf{6/6 worlds} and cutting $D_{50}$ in half ($44.0\to 20.1$ hops Qwen; $12.6\to 6.9$ hops Llama).
+    \item \textbf{Causal double dissociation and prompting collapse.} Knocking out operator $O_{P1}$ (\texttt{KO -O\_P1}) drives every $P_1$-dependent chain to $0.0\%$ in $6/6$ replications while leaving every $P_1$-independent chain bit-for-bit invariant ($88.5\%\to 88.5\%$ Qwen; $81.0\%\to 81.0\%$ Llama); norm-matched random adapters (\texttt{RAND}) score $0.0\%$ in $6/6$ worlds. Raw few-shot prompting (\texttt{B2a}) scores $0.0\%$ everywhere; information-matched verified-trace prompting (\texttt{B2b}) and even oracle textual rules (\texttt{B1\_Oracle}) collapse to $0.0\%$ across all $6$ replications at $D\in\{3,4\}$. Monolithic continual replay (\texttt{B4\_Replay}) underperforms modular adapters on atomic rules ($89.6\%$ vs.\ $98.4\%$ Qwen; $77.4\%$ vs.\ $94.7\%$ Llama) and cannot zero-shot compose unseen orderings.
+    \item \textbf{Multiplicative error propagation.} Empirical multi-hop accuracy tracks $\hat{A}(D)=\prod_{j=1}^D a_j$ closely (chain correlation $r=0.684$ Qwen, $r=0.830$ Llama for \texttt{F10}; RMSE $3.74$\,pp Qwen, $13.43$\,pp Llama), slightly outperforming exact independence by $+1.5\text{--}4.8$\,pp due to positively correlated input difficulty across hops.
+\end{enumerate}
+
+\subsection{IC-MDL Discovery, Second-Order Specificity, and Prominent Phase 1 Failures}
+On Track~1 (\texttt{AlgoWorld}, $18$ dependent vs.\ $12$ orthogonal tasks pooled across $6$ replications), domain-agnostic IC-MDL achieved \textbf{18/18 (100.0\%) Top-1 exact scaffold recovery}, \textbf{$\mathrm{AUROC}=1.0000$}, and \textbf{$0.0\%$ FPR} ($0/12$) under both \texttt{abs035} and \texttt{rel15}. Meta-level knockout (\texttt{KO -O\_P1}) collapsed \texttt{L3A\_Q\_shift} ($P_1\to P_2$) from $\Delta\mathrm{NLL}=+0.415\to +0.089$ (Qwen) and $+0.403\to +0.055$ (Llama), rejecting $6/6$, while leaving \texttt{L3A\_Q\_perm} ($P_3\to P_4$) $100\%$ invariant.
+
+Table~\ref{tab:expc} and Figure~\ref{fig:fig4}(b) quantify downstream second-order acquisition at $N=24$ raw pairs. The world-level specificity gap $(\mathrm{F11}-\mathrm{TTT})_{\mathrm{dep}} - (\mathrm{F11}-\mathrm{TTT})_{\mathrm{orth}}$ was positive in \textbf{6/6 worlds}: \textbf{$+39.6\%\pm 11.3\%$} on Qwen3-4B ($1{,}786$ vs.\ $2{,}254$\,TF) and \textbf{$+41.7\%\pm 1.6\%$} on Llama-3.1-8B ($3{,}987$ vs.\ $5{,}198$\,TF), using $21\text{--}23\%$ less total marginal compute than scratch TTT.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4.2pt}
+\caption{Phase~1 Track~1 IC-MDL discovery and second-order acquisition ($N=24$ raw pairs, $W=3$ worlds/model). Failures (\texttt{Q\_perm}, \texttt{abs035} syntax dilution, and orthogonal controls) are reported alongside successes.}
+\label{tab:expc}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llcccccccc}
+\toprule
+\textbf{Task (Type)} & \textbf{Model} & \textbf{Top-1} & \textbf{Mean $\Delta\mathrm{NLL}$ (rel\%)} & \texttt{abs035} & \texttt{rel15} & \textbf{Library ($N=24$)} & \textbf{Scratch TTT} & \textbf{Replay} & \textbf{TF (Lib vs.\ TTT)} \\
+\midrule
+\texttt{Q\_cond} (dep) & Qwen-4B & 3/3 & $+0.538$ ($+41.2\%$) & 3/3 & 3/3 & \textbf{$74.0\%\pm 6.5\%$} & $2.1\%$ & $0.0\%$ & $1{,}787$ vs.\ $2{,}254$ \\
+\texttt{Q\_cond} (dep) & Llama-8B & 3/3 & $+0.397$ ($+35.2\%$) & 2/3 & 3/3 & \textbf{$49.0\%\pm 15.7\%$} & $1.0\%$ & $1.0\%$ & $3{,}990$ vs.\ $5{,}198$ \\
+\texttt{Q\_shift} (dep) & Qwen-4B & 3/3 & $+0.415$ ($+32.1\%$) & 1/3 & 3/3 & $32.3\%\pm 31.3\%$ & $0.0\%$ & $0.0\%$ & $1{,}786$ vs.\ $2{,}254$ \\
+\texttt{Q\_shift} (dep) & Llama-8B & 3/3 & $+0.403$ ($+36.2\%$) & 1/3 & 3/3 & \textbf{$63.5\%\pm 15.4\%$} & $0.0\%$ & $0.0\%$ & $3{,}987$ vs.\ $5{,}198$ \\
+\texttt{Q\_perm} (dep, hard) & Qwen-4B & 3/3 & $+0.343$ ($+28.0\%$) & 2/3 & 2/3 & \emph{$5.2\%\pm 4.8\%$} & $0.0\%$ & $0.0\%$ & $1{,}753$ vs.\ $2{,}254$ \\
+\texttt{Q\_perm} (dep, hard) & Llama-8B & 3/3 & $+0.231$ ($+21.9\%$) & 1/3 & 2/3 & \emph{$7.3\%\pm 10.0\%$} & $0.0\%$ & $0.0\%$ & $3{,}911$ vs.\ $5{,}198$ \\
+\midrule
+\texttt{R\_sort} (orth) & Q / L & N/A & $-0.033$ / $+0.002$ & 0/3 & 0/3 & $0.0\%$ / $4.2\%$ & $4.2\%$ / $8.3\%$ & $5.2\%$ / $4.2\%$ & $1{,}689$ / $3{,}764$ \\
+\texttt{R\_xor} (orth) & Q / L & N/A & $+0.101$ / $+0.094$ & 0/3 & 0/3 & $3.1\%$ / $1.0\%$ & $5.2\%$ / $1.0\%$ & $0.0\%$ / $0.0\%$ & $1{,}689$ / $3{,}763$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\textbf{Prominent Phase~1 Failures and Regime Splits.} Four negative results emerged clearly:
+(1) \emph{Absolute threshold syntax dilution:} frozen \texttt{abs035} achieved only $55.6\%$ recall (vs.\ $88.9\%$ for dimensionless \texttt{rel15}) because predictable punctuation tokens dilute per-token $\Delta\mathrm{NLL}$.
+(2) \emph{Residual expressivity wall (\texttt{Q\_perm}):} despite $6/6$ exact scaffold discovery, compiling the non-additive permutation+complement residual from $N=24$ raw pairs failed ($5.2\%$ Qwen, $7.3\%$ Llama).
+(3) \emph{Fidelity-gated discovery failure (Track~2 \texttt{Llama-8B}):} on \texttt{SemCompWorld}, \texttt{Qwen3-4B} passed $3/3$ worlds on \texttt{L3A\_QS1} ($\Delta\mathrm{NLL}=+0.366$, $51.0\%$ vs.\ $0.0\%$ TTT, $0\%$ FPR on repaired \texttt{RS1}), whereas \texttt{Llama-3.1-8B} failed discovery on $2/3$ worlds (\texttt{w202} $-0.082$, \texttt{w303} $-0.047$; pooled Track~2 $\mathrm{AUROC}=0.750$) because lower atomic fidelity ($75.0\%/55.2\%/44.8\%$ vs.\ Qwen's $86.5\%/74.0\%/36.5\%$) corrupted intermediate probe rollouts.
+(4) \emph{Neuro-symbolic \texttt{B3b\_ExecLib\_Hybrid} boundary:} whenever Python program synthesis succeeded ($2/18$ atomic tasks, both \texttt{Qwen3-4B L1\_S1}), \texttt{ExecLib\_Hybrid} achieved \textbf{100.0\%} accuracy (beating neural operators' $86.5\%$). Yet synthesis failed on \textbf{$16/18$ atomic tasks ($0/9$ on Llama-8B)} and \textbf{$18/18$ unseen 2-hop compositions ($0.0\%$)}, whereas neural operators succeeded broadly ($30\text{--}87\%$).
+
+\subsection{The Scale-Invariant Exhaustive Quadratic Wall (\texorpdfstring{$|L|^*\approx 10$}{|L|* ~ 10})}
+Sweeping exhaustive 2-hop probe routing across $|L|\in\{2,4,6,8\}$ confirmed exact quadratic scaling:
+$C_{\mathrm{exh}}(|L|) = 15.58\,|L|^2$\,TF on \texttt{Qwen3-4B} ($69.1\to 252.9\to 562.4\to 994.9$\,TF) and $32.25\,|L|^2$\,TF on \texttt{Llama-3.1-8B} ($142.5\to 523.7\to 1{,}164.3\to 2{,}059.3$\,TF), both with $R^2=0.99987$. Substituting measured $C_\delta$ ($792$\,TF Qwen; $1{,}930$\,TF Llama) and $C_{\mathrm{TTT}}$ ($2{,}254$\,TF Qwen; $5{,}198$\,TF Llama) into Proposition~2 yields a \textbf{scale-invariant break-even wall of $|L|^*_{\mathrm{exh}} = 9.7$ (Qwen) and $10.1$ (Llama) operators}. Past ten primitives, exhaustive neural discovery becomes strictly self-limiting.
+
+\section{Phase 2 Results: Breaking the Quadratic Wall and Five Disappearance Boundaries}
+\label{sec:phase2}
+
+Guided directly by Phase~1, Phase~2 dropped QR-orthogonality, standardized on unconstrained step-gated modular LoRA (\texttt{F10\_Gate\_LoRA}), and scaled to 40-operator procedural worlds ($32$ bijective + $8$ non-invertible per world) across $|L|\in\{4,8,16,32\}$ ($16\to 1{,}024$ candidate pairs).
+
+\subsection{Bidirectional Atomic Compilation Fidelity}
+Across $32\times 3=96$ bijective primitives per model family, \texttt{Qwen3-4B} achieved \textbf{$97.9\%\pm 0.3\%$} forward and \textbf{$97.4\%\pm 0.9\%$} inverse OOD exact match ($1{,}773$ / $1{,}688$\,TF per op), while \texttt{Llama-3.1-8B-Instruct} achieved \textbf{$89.5\%\pm 2.5\%$} forward and \textbf{$80.8\%\pm 3.1\%$} inverse OOD accuracy ($3{,}803$ / $3{,}651$\,TF per op). On the $8$ non-invertible 10-to-1 operators per world, forward compilation reached $94.4\%$ (Qwen) and $78.3\%$ (Llama), while pseudo-inverses scored $0.0\%$ as mathematically expected.
+
+\subsection{Exact Linear Routing Scaling and Break-Even Extension}
+Table~\ref{tab:scaling} and Figure~\ref{fig:fig2} confirm Propositions~2 and~3 with near-exact empirical fits ($R^2\ge 0.999998$). At $|L|=16$ ($256$ pairs), \texttt{MITM\_Learned} is \textbf{$11.3\text{--}11.6\times$ cheaper} than exhaustive search ($374.8$ vs.\ $4{,}336$\,TF on Qwen; $801.7$ vs.\ $9{,}076$\,TF on Llama). At $|L|=32$ ($1{,}024$ pairs), it is \textbf{$25.5\text{--}26.1\times$ cheaper} ($665.3$ vs.\ $17{,}345$\,TF on Qwen; $1{,}424.7$ vs.\ $36{,}303$\,TF on Llama). Consequently, the positive-return library ceiling $|L|^*$ expands \textbf{$5.4\text{--}5.7\times$} against $2\times$ Scratch TTT ($6.5\to 35.1$ ops Qwen; $6.9\to 39.2$ ops Llama) and \textbf{$10.5\text{--}10.9\times$} against $4\times$ Scratch TTT ($11.6\to 122.0$ ops Qwen; $12.3\to 134.3$ ops Llama)---confirming scale invariance across 4B and 8B models.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Phase~2 exact routing compute scaling laws ($R^2\ge 0.999998$) and scale-invariant break-even ceiling $|L|^*$ extension from exhaustive $O(|L|^2)$ to amortized bidirectional MITM $O(2|L|)$ routing.}
+\label{tab:scaling}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Model} & \textbf{Exhaustive $C_{\mathrm{exh}}(|L|)$} & \textbf{MITM $C_{\mathrm{MITM}}(|L|)$ ($R^2$)} & \textbf{$C_\delta$} & \textbf{Scr $2\times$} & \textbf{$|L|^*$ vs.\ Scr $2\times$} & \textbf{Scr $4\times$} & \textbf{$|L|^*$ vs.\ Scr $4\times$} \\
+\midrule
+\texttt{Qwen3-4B} & $16.94\,|L|^2$\,TF & $85.0 + 18.13\,|L|$\,TF ($0.999998$) & $855$ & $1{,}576$ & $6.5\to \mathbf{35.1}$ ($\mathbf{5.4\times}$) & $3{,}151$ & $11.6\to \mathbf{122.0}$ ($\mathbf{10.5\times}$) \\
+\texttt{Llama-3.1-8B} & $35.45\,|L|^2$\,TF & $178.9 + 38.93\,|L|$\,TF ($1.000000$) & $1{,}994$ & $3{,}700$ & $6.9\to \mathbf{39.2}$ ($\mathbf{5.7\times}$) & $7{,}401$ & $12.3\to \mathbf{134.3}$ ($\mathbf{10.9\times}$) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\linewidth]{../figures/fig2_quadratic_wall_vs_mitm.png}
+\caption{\textbf{Breaking the Quadratic Wall.} (a) Per-task routing compute on log-log axes: exhaustive $O(|L|^2)$ crosses the net saving ceiling at $|L|^*\approx 10$, whereas amortized bidirectional MITM $O(2|L|)$ scales strictly linearly ($R^2=1.000$), achieving $26.1\times$ speedup at $|L|=32$ on Qwen3-4B ($25.5\times$ on Llama-8B). (b) Scale-invariant break-even ceiling extension ($5.4\text{--}5.7\times$ vs.\ Scratch $2\times$; $10.5\text{--}10.9\times$ vs.\ Scratch $4\times$).}
+\label{fig:fig2}
+\end{figure}
+
+\subsection{Routing Recall Scaling to 1,024 Candidate Chains and Metric Amortization}
+Table~\ref{tab:routing} and Figure~\ref{fig:fig3} report pooled 6-replication Top-5 routing recall, IC-MDL exact recovery, and per-family disaggregation across $|L|\in\{4,8,16,32\}$.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Pooled 6-replication routing Recall@5 (and IC-MDL Exact recovery in parentheses) from $|L|=4$ ($16$ pairs) to $|L|=32$ ($1{,}024$ pairs). False-positive rate on orthogonal tasks is \textbf{$0.0\%$} across all 24 (model $\times$ world $\times$ $|L|$) snapshots.}
+\label{tab:routing}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccccl}
+\toprule
+\textbf{Library $|L|$ (Pairs)} & \texttt{Random\_TopK} & \texttt{TaskVec\_Opaque} & \texttt{MITM\_CKA} & \textbf{\texttt{MITM\_Learned}} & \textbf{FPR} & \textbf{\texttt{MITM\_Learned} (Comp / Cond / Shift / Perm)} \\
+\midrule
+$|L|=4$ ($16$) & $31.0\%$ ($26.2\%$) & $23.8\%$ ($17.9\%$) & $61.9\%$ ($52.4\%$) & \textbf{$76.2\%\pm 5.8\%$} ($60.7\%$) & $0.0\%$ & $100.0\%$ / $95.8\%$ / $54.2\%$ / $33.3\%$ \\
+$|L|=8$ ($64$) & $10.4\%$ ($9.4\%$) & $5.2\%$ ($5.2\%$) & $50.0\%$ ($47.9\%$) & \textbf{$68.8\%\pm 8.8\%$} ($67.7\%$) & $0.0\%$ & $94.4\%$ / $79.2\%$ / $54.2\%$ / $0.0\%$ \\
+$|L|=16$ ($256$) & $4.2\%$ ($2.1\%$) & $2.1\%$ ($2.1\%$) & $39.6\%$ ($39.6\%$) & \textbf{$61.5\%\pm 7.3\%$} ($60.4\%$) & $0.0\%$ & $91.7\%$ / $70.8\%$ / $33.3\%$ / $8.3\%$ \\
+$|L|=32$ ($1{,}024$) & $0.0\%$ ($0.0\%$) & $0.0\%$ ($0.0\%$) & $34.4\%$ ($33.3\%$) & \textbf{$52.1\%\pm 11.6\%$} ($51.0\%$) & $0.0\%$ & \textbf{$88.9\%$ / $66.7\%$ / $8.3\%$ / $0.0\%$} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\linewidth]{../figures/fig3_routing_recall_scaling.png}
+\caption{\textbf{Routing Recall Scaling to 1,024 Candidate Chains (Pooled $N=6$ Replications).} (a) Opaque \texttt{TaskVec\_Opaque} and \texttt{Random\_TopK} collapse to $0.0\%$ at $|L|=32$, while \texttt{MITM\_Learned} sustains $52.1\%$ overall R@5 ($+17.7\text{--}21.9$\,pp over zero-train \texttt{MITM\_CKA}) with $0\%$ FPR. (b) Disaggregation by residual geometry cleanly separates Regime~I (\texttt{L2\_Comp} $89\%$, \texttt{L3A\_Cond} $67\%$), Regime~IV crowding (\texttt{L3A\_Shift} $54\%\to 8\%$), and Regime~III non-equivariance (\texttt{L3A\_Perm} $0\%$).}
+\label{fig:fig3}
+\end{figure}
+
+At $|L|=32$ ($1{,}024$ candidate chains), \texttt{MITM\_Learned} achieves \textbf{$100.0\%$ R@5 on unseen \texttt{L2\_Comp}} and \textbf{$75.0\%$ on branching \texttt{L3A\_Cond}} on \texttt{Qwen3-4B} ($56.2\%$ overall R@1 = R@5 = Exact), and \textbf{$77.8\%$ on \texttt{L2\_Comp}} / \textbf{$58.3\%$ on \texttt{L3A\_Cond}} on \texttt{Llama-3.1-8B} ($47.9\%$ overall R@5, $45.8\%$ Exact). Zero-leakage InfoNCE metric amortization ($0.20$\,TF) contributes a massive \textbf{$+17.7\text{ to }+21.9$\,pp} overall R@5 gain over parameter-free \texttt{MITM\_CKA} across $|L|\in\{8,16,32\}$, lifting branching \texttt{L3A\_Cond} recall at $|L|=32$ from $0.0\%\to 75.0\%$ on Qwen and $33.3\%\to 58.3\%$ on Llama.
+
+\subsection{Downstream Matched-Accuracy Acquisition Frontier and Horizon \texorpdfstring{$M^*$}{M*}}
+Table~\ref{tab:downstream} and Figure~\ref{fig:fig4}(a) evaluate end-to-end novel task acquisition (routing + residual compilation, $N=24$ raw pairs) against compute-matched ($2\times$) and double-budget ($4\times$) Scratch TTT at $|L|=16$ and $|L|=32$.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{End-to-end downstream acquisition OOD accuracy and total marginal TFLOPs (route + compile, $N=24$ pairs, $W=3$ worlds/model) at $|L|=16$ and $|L|=32$.}
+\label{tab:downstream}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llccccc}
+\toprule
+\textbf{Model \& Snapshot} & \textbf{Task (Regime)} & \texttt{MITM\_CKA} & \textbf{\texttt{MITM\_Learned}} & \texttt{Oracle} & \texttt{Scratch 2$\times$} & \texttt{Scratch 4$\times$} \\
+\midrule
+Qwen-4B $|L|=16$ & \texttt{L3A\_Cond\_0} (I) & $18.8\%$ ($1{,}184$) & \textbf{$45.8\%$ ($1{,}207$)} & $60.4\%$ ($853$) & $10.4\%$ ($1{,}576$) & $10.4\%$ ($3{,}151$) \\
+Qwen-4B $|L|=32$ & \texttt{L3A\_Cond\_0} (I) & $0.0\%$ ($1{,}453$) & \textbf{$46.9\%$ ($1{,}498$)} & $70.8\%$ ($855$) & $0.0\%$ ($1{,}576$) & $0.0\%$ ($3{,}151$) \\
+Qwen-4B $|L|=32$ & \texttt{L3A\_Shift\_0} (IV) & $0.0\%$ ($1{,}453$) & \emph{$0.0\%$ ($1{,}453$)} & $82.3\%$ ($854$) & $0.0\%$ ($1{,}576$) & $0.0\%$ ($3{,}151$) \\
+Qwen-4B $|L|=32$ & \texttt{L3A\_Perm\_0} (III) & $1.0\%$ ($1{,}453$) & \emph{$0.0\%$ ($1{,}453$)} & $6.2\%$ ($855$) & $0.0\%$ ($1{,}576$) & $0.0\%$ ($3{,}151$) \\
+Qwen-4B $|L|=32$ & \texttt{L3B\_R\_sort} (Orth) & $97.9\%$ ($1{,}453$) & $99.0\%$ ($1{,}454$) & --- & $100.0\%$ ($1{,}576$) & $82.3\%$ ($3{,}151$) \\
+\midrule
+Llama-8B $|L|=16$ & \texttt{L3A\_Cond\_0} (I) & $1.0\%$ ($2{,}652$) & \textbf{$33.3\%$ ($2{,}744$)} & $52.1\%$ ($1{,}992$) & $9.4\%$ ($3{,}700$) & $2.1\%$ ($7{,}401$) \\
+Llama-8B $|L|=32$ & \texttt{L3A\_Cond\_0} (I) & \textbf{$29.2\%$ ($3{,}371$)} & \textbf{$22.9\%$ ($3{,}372$)} & $47.9\%$ ($1{,}995$) & $0.0\%$ ($3{,}700$) & $0.0\%$ ($7{,}401$) \\
+Llama-8B $|L|=32$ & \texttt{L3A\_Shift\_0} (IV) & $0.0\%$ ($3{,}275$) & \emph{$0.0\%$ ($3{,}321$)} & $27.1\%$ ($1{,}993$) & $0.0\%$ ($3{,}700$) & $0.0\%$ ($7{,}401$) \\
+Llama-8B $|L|=32$ & \texttt{L3A\_Perm\_0} (III) & $0.0\%$ ($3{,}274$) & \emph{$0.0\%$ ($3{,}323$)} & $5.2\%$ ($1{,}994$) & $0.0\%$ ($3{,}700$) & $0.0\%$ ($7{,}401$) \\
+Llama-8B $|L|=32$ & \texttt{L3B\_R\_sort} (Orth) & $90.6\%$ ($3{,}275$) & $91.7\%$ ($3{,}276$) & --- & $77.1\%$ ($3{,}700$) & $66.7\%$ ($7{,}401$) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\linewidth]{../figures/fig4_matched_accuracy_frontier.png}
+\caption{\textbf{Matched-Accuracy Acquisition Frontier and Specificity.} (a) Phase~2 downstream acquisition on novel branching task \texttt{L3A\_Cond\_0} at $|L|\in\{16,32\}$: \texttt{MITM\_Learned} achieves $46\text{--}47\%$ (Qwen) and $23\text{--}33\%$ (Llama) using \emph{strictly less marginal TFLOPs} than both Scratch $2\times$ and Scratch $4\times$ ($0\text{--}10\%$, $2.1\text{--}2.7\times$ higher compute). (b) Phase~1 second-order specificity across dependent vs.\ orthogonal tasks ($0\%$ FPR) exposing the \texttt{Q\_perm} expressivity wall.}
+\label{fig:fig4}
+\end{figure}
+
+On Regime~I branching tasks (\texttt{L3A\_Cond\_0}) at $|L|=32$, \texttt{MITM\_Learned} delivers \textbf{$46.9\%$ OOD at $1{,}498$\,TF} on Qwen3-4B (vs.\ $0.0\%$ at $1{,}576$\,TF for Scratch $2\times$ and $0.0\%$ at $3{,}151$\,TF for Scratch $4\times$) and \textbf{$22.9\%$ at $3{,}372$\,TF} on Llama-8B (with \texttt{MITM\_CKA} at $29.2\%$, vs.\ $0.0\%$ at $3{,}700$ and $7{,}401$\,TF for Scratch $2\times/4\times$), while rejecting orthogonal \texttt{L3B\_R\_sort} cleanly and falling back to $91.7\text{--}99.0\%$ accuracy. Accounting for upfront bidirectional build cost at $|L|=32$ ($110{,}750$\,TF + $1{,}225$\,TF profiling on Qwen; $238{,}500$\,TF + $2{,}500$\,TF on Llama), Proposition~5 yields a full-lifecycle break-even horizon of \textbf{$M^*\approx 68$ (Qwen) and $M^*\approx 60$ (Llama) novel tasks} against Scratch $4\times$ at full coverage ($R=1$), scaling as $M^*/R$ when only a fraction $R$ of incoming tasks match the library.
+
+\subsection{Five Quantified Disappearance Boundaries and Unified Phase Diagram}
+Equally central to our study are the five empirically verified conditions under which positive returns disappear completely (Figure~\ref{fig:fig5} and Table~\ref{tab:invertibility}):
+
+\begin{enumerate}
+    \item \textbf{Opaque Black-Box Obstruction:} Because inactive LoRA adapters leave the frozen backbone's activations unchanged (\texttt{B2a\_FewShot\_Raw} $=0\%$), routing purely from frozen hidden representations is information-theoretically blind to unseen compiled operators. In a preserved early \texttt{Qwen3-4B w101} diagnostic at $|L|=4$ ($16$ pairs), opaque bi-encoder (\texttt{BiEnc}) and autoregressive beam (\texttt{Beam}) routers both collapsed to \textbf{$0.0\%$ R@5} (\texttt{Linear1Hop} $=25.0\%$, below \texttt{Random} $33.3\%$). Across the full 6-replication suite, \texttt{TaskVec\_Opaque\_Linear} dropped from $23.8\%$ ($|L|=4$) $\to 5.2\%$ ($|L|=8$) $\to 2.1\%$ ($|L|=16$) $\to \mathbf{0.0\%}$ ($|L|=32$).
+    \item \textbf{Exact Linear Invertibility Cliff (Proposition~4):} Table~\ref{tab:invertibility} and Figure~\ref{fig:fig5}(a) confirm our exact theoretical prediction across all 6 replications: replacing half of the library with non-invertible 10-to-1 operators ($p_{\mathrm{inv}}=0.5$) halves \texttt{MITM\_Learned} recall ($72.9\%\to 41.7\%$ at $|L|=8$ and $64.6\%\to 33.3\%$ at $|L|=16$ on Qwen; $64.6\%\to 39.6\%$ and $58.3\%\to 22.9\%$ on Llama), and setting $p_{\mathrm{inv}}=0.0$ collapses recall to chance ($4.2\%$ on both models). Sub-quadratic bidirectional routing requires an invertible (or structurally factorizable) execution interface.
+    \item \textbf{Perturbation-Radius Crowding Cliff (\texttt{L3A\_Shift}, Regime~IV):} While 1-slot conditional residuals ($25\%$ state perturbation) survive crowding to $|L|=32$ ($66.7\%$ pooled R@5), 2-slot additive shifts ($50\%$ state perturbation) collapse from $54.2\%$ ($|L|=8$) $\to 33.3\%$ ($|L|=16$) $\to \mathbf{8.3\%}$ ($|L|=32$; $0.0\%$ on Qwen), dropping downstream \texttt{L3A\_Shift\_0} accuracy to $0.0\%$ even though \texttt{Oracle} routing achieves \textbf{$82.3\%$} on Qwen and $27.1\%$ on Llama.
+    \item \textbf{Non-Equivariance and Residual Expressivity Wall (\texttt{L3A\_Perm}, Regime~III):} Global coordinate permutations + complements destroy forward-backward alignment ($0.0\%$ R@5 at $|L|=32$) \emph{and} exceed few-shot rank-12 residual capacity even under an oracle router ($5.2\text{--}6.2\%$ OOD).
+    \item \textbf{Fidelity Coupling and Amortization Horizon:} Lower atomic fidelity on \texttt{Llama-3.1-8B} ($89.5\%$ fwd / $80.8\%$ inv vs.\ Qwen's $97.9\%$ / $97.4\%$) simultaneously degrades multi-hop $D_{50}$, Phase~1 Track~2 IC-MDL SNR, Phase~2 $|L|=32$ routing recall ($77.8\%$ vs.\ $100\%$ on \texttt{L2\_Comp}), and downstream acquisition ($22.9\%$ vs.\ $46.9\%$). Moreover, below $M^*\approx 60\text{--}68/R$ novel tasks, upfront bidirectional build cost outweighs per-task marginal compute savings.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\caption{Phase~2 invertibility phase-transition sweep ($p_{\mathrm{inv}}\in\{1.0, 0.5, 0.0\}$, $W=3$ worlds/model). Empirical \texttt{MITM\_Learned} Top-5 recall closely tracks the exact linear prediction $p_{\mathrm{inv}}\cdot R_{100}$ of Proposition~4.}
+\label{tab:invertibility}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccc}
+\toprule
+\textbf{Library Condition ($p_{\mathrm{inv}}$)} & \textbf{Qwen3-4B R@5 (Linear Pred.)} & \textbf{Llama-3.1-8B R@5 (Linear Pred.)} & \textbf{Regime} \\
+\midrule
+$|L|=8,\; p_{\mathrm{inv}}=1.00$ & $72.9\%\pm 7.2\%$ ($72.9\%$) & $64.6\%\pm 9.5\%$ ($64.6\%$) & Regime~I (Full MITM) \\
+$|L|=8,\; p_{\mathrm{inv}}=0.50$ & $41.7\%\pm 9.5\%$ ($36.5\%$) & $39.6\%\pm 9.5\%$ ($32.3\%$) & Linear Decay ($\approx \frac{1}{2} R_{100}$) \\
+$|L|=8,\; p_{\mathrm{inv}}=0.00$ & \textbf{$4.2\%\pm 7.2\%$} ($0.0\%$) & \textbf{$4.2\%\pm 3.6\%$} ($0.0\%$) & Regime~IV (Collapse) \\
+\midrule
+$|L|=16,\; p_{\mathrm{inv}}=1.00$ & $64.6\%\pm 3.6\%$ ($64.6\%$) & $58.3\%\pm 9.5\%$ ($58.3\%$) & Regime~I (Past $|L|^*_{\mathrm{exh}}$) \\
+$|L|=16,\; p_{\mathrm{inv}}=0.50$ & $33.3\%\pm 3.6\%$ ($32.3\%$) & $22.9\%\pm 3.6\%$ ($29.2\%$) & Linear Decay ($\approx \frac{1}{2} R_{100}$) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\linewidth]{../figures/fig5_invertibility_phase_diagram.png}
+\caption{\textbf{Phase Transitions and Unified Four-Regime Map.} (a) Invertibility sweep confirming Proposition~4's exact linear law $\mathrm{Recall}\approx p_{\mathrm{inv}}\cdot R_{100}$ across both 4B and 8B models. (b) Empirical phase diagram on Qwen3-4B (vs.\ Scratch $4\times$): green shaded Regime~I lies above the linear MITM critical boundary $\mathrm{Recall}^*(|L|)$ and far beyond the dashed exhaustive wall ($|L|^*\approx 12$), whereas \texttt{Inv0}, \texttt{L3A\_Shift}, \texttt{L3A\_Perm}, and \texttt{TaskVec} at $|L|=32$ fall cleanly into Regime~III/IV failure.}
+\label{fig:fig5}
+\end{figure}
+
+\section{Limitations, Threats to Validity, and Design Implications}
+\label{sec:limitations}
+
+\textbf{Synthetic Worlds vs.\ Real-World Software and Reasoning Domains.} Our 12 replications operate over procedurally generated algebraic (\texttt{AlgoWorld}, 40-op bidirectional world) and structured semantic (\texttt{SemCompWorld}) domains. Procedural generation was essential to enforce strict train/test distributional separation, zero pretraining contamination, exact verifier ground truth, and controlled manipulation of $p_{\mathrm{inv}}$, $|L|$, and residual geometry. However, real-world domains (codebases, APIs, mathematical proofs) are frequently \emph{partially non-invertible} (e.g., lossy summarizers, filters, or aggregations) and exhibit long-tailed task frequencies ($p_{\mathrm{hit}} < 1$). Consequently, our Regime~I numbers should be read as an existence proof and quantitative upper envelope under clean operator interfaces, while our Regime~IV boundaries provide direct warnings for real deployments.
+
+\textbf{Scope of Bidirectional Routing.} Meet-in-the-middle routing works strictly linearly for $D=2$ scaffolds ($O(2|L|)$) and generalizes to depth-$D$ chains at $O(|L|^{\lceil D/2\rceil})$---still a quadratic root speedup over $O(|L|^D)$, but eventually constrained by $p_{\mathrm{inv}}^{\lfloor D/2\rfloor}$ when operators are lossy. Overcoming the non-invertibility cliff in real-world domains requires breaking operator \emph{opacity} directly: e.g., attaching natural-language or executable semantic descriptors (as in hybrid neuro-symbolic or hidden-state self-gating systems~\cite{clearspring2026orthocartridges}) whenever tasks expose descriptive prompts rather than raw input-output pairs alone.
+
+\textbf{Practical Architectural Implications.} Together, Phases~1 and~2 offer three concrete rules for building modular self-improving LLM systems:
+(1) \emph{Prefer step-gated unconstrained modular adapters over simultaneous parameter-orthogonal merging} whenever operations are non-commutative or $K\ge 2$;
+(2) \emph{Optimize atomic fidelity aggressively}, as small atomic gains compound super-linearly into both depth half-life $D_{50}$ and discovery SNR; and
+(3) \emph{Design libraries around sub-quadratic routing from day one}, because exhaustive search hits an unavoidable scale-invariant ceiling at $|L|^*\approx 10$ operators regardless of whether the base model has 4B, 8B, or 70B parameters.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+Can inference-time capability accumulation be self-accelerating rather than self-limiting? Across 12 multi-world replications on \texttt{Qwen3-4B} and \texttt{Meta-Llama-3.1-8B-Instruct}, the answer is \textbf{yes—but strictly inside a bounded phase regime whose walls can be predicted analytically.} Unconstrained step-gated modular adapters double compositional depth over QR-orthogonalized adapters, and $O(2|L|)$ bidirectional amortized routing breaks the scale-invariant $|L|^*\approx 10$ exhaustive quadratic wall by more than an order of magnitude ($25.5\text{--}26.1\times$ faster at $|L|=32$, extending $|L|^*$ to $35\text{--}134$ operators and strictly beating $2\times$ and $4\times$ scratch TTT in both accuracy and compute). Just as sharply, those gains vanish when operators are opaque and non-invertible ($\mathrm{Recall}\propto p_{\mathrm{inv}}$), when novel residuals exceed the router's invariance radius under library crowding, when residuals surpass few-shot adapter expressivity, or when the task stream falls short of the upfront amortization horizon $M^*$. Mapping these exact phase boundaries shifts inference-time capability accumulation from isolated proof-of-concept demos to an engineering discipline with testable scaling laws.
+
+\begin{thebibliography}{14}
+
+\bibitem{brown2020gpt3}
+T.~Brown et al.
+\newblock Language models are few-shot learners.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 2020.
+
+\bibitem{lewis2020rag}
+P.~Lewis et al.
+\newblock Retrieval-augmented generation for knowledge-intensive NLP tasks.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 2020.
+
+\bibitem{hu2022lora}
+E.~J.~Hu et al.
+\newblock LoRA: Low-rank adaptation of large language models.
+\newblock In \emph{International Conference on Learning Representations (ICLR)}, 2022.
+
+\bibitem{wang2023olora}
+X.~Wang, T.~Chen, Q.~Ge, H.~Xia, R.~Bao, R.~Zheng, Q.~Zhang, T.~Gui, and X.~Huang.
+\newblock Orthogonal subspace learning for language model continual learning (O-LoRA).
+\newblock In \emph{Findings of EMNLP}, 2023.
+
+\bibitem{sun2020ttt}
+Y.~Sun, X.~Wang, Z.~Liu, J.~Miller, A.~A.~Efros, and M.~Hardt.
+\newblock Test-time training with self-supervision for generalization under distribution shifts.
+\newblock In \emph{International Conference on Machine Learning (ICML)}, 2020.
+
+\bibitem{akyurek2024ttt}
+E.~Aky{\"u}rek, M.~Damani, L.~Qiu, H.~Guo, Y.~Kim, and J.~Andreas.
+\newblock The surprising effectiveness of test-time training for abstract reasoning.
+\newblock \emph{arXiv preprint arXiv:2411.07279}, 2024.
+
+\bibitem{todd2024functionvectors}
+E.~Todd, M.~L.~Li, A.~S.~Sharma, A.~Mueller, B.~C.~Wallace, and D.~Bau.
+\newblock Function vectors in large language models.
+\newblock In \emph{International Conference on Learning Representations (ICLR)}, 2024.
+
+\bibitem{ilharco2023taskarithmetic}
+G.~Ilharco, M.~T.~Ribeiro, M.~Wortsman, S.~Gururangan, L.~Schmidt, H.~Hajishirzi, and A.~Farhadi.
+\newblock Editing models with task arithmetic.
+\newblock In \emph{International Conference on Learning Representations (ICLR)}, 2023.
+
+\bibitem{wang2023voyager}
+G.~Wang, Y.~Xie, Y.~Jiang, A.~Mandlekar, C.~Xiao, Y.~Zhu, L.~Fan, and A.~Anandkumar.
+\newblock Voyager: An open-ended embodied agent with large language models.
+\newblock \emph{Transactions on Machine Learning Research (TMLR)}, 2024.
+
+\bibitem{ellis2021dreamcoder}
+K.~Ellis et al.
+\newblock DreamCoder: Bootstrapping inductive program synthesis with wake-sleep library learning.
+\newblock In \emph{ACM SIGPLAN Conference on Programming Language Design and Implementation (PLDI)}, 2021.
+
+\bibitem{eyuboglu2025cartridges}
+S.~Eyuboglu et al.
+\newblock Cartridges: Lightweight and general-purpose long context representations via self-study.
+\newblock \emph{arXiv preprint}, 2025.
+
+\bibitem{clearspring2026orthocartridges}
+ClearSpring.
+\newblock OrthoCartridges: Orthogonal weight-space skill compilation via execution-grounded wake-sleep distillation.
+\newblock Technical Report, 2026.
+
+\bibitem{kornblith2019cka}
+S.~Kornblith, M.~Norouzi, H.~Lee, and G.~Hinton.
+\newblock Similarity of neural network representations revisited.
+\newblock In \emph{International Conference on Machine Learning (ICML)}, 2019.
+
+\bibitem{oord2018infonce}
+A.~van~den~Oord, Y.~Li, and O.~Vinyals.
+\newblock Representation learning with contrastive predictive coding.
+\newblock \emph{arXiv preprint arXiv:1807.03748}, 2018.
+
+\end{thebibliography}
+
+\appendix
+
+\section{Preregistration Audit Trail and Experimental Details}
+\label{sec:appendix}
+
+\subsection{Frozen Stage History and Preregistered Amendments}
+To prevent post-hoc tuning on confirmatory worlds, every experimental suite was committed and frozen before running multi-world replications:
+\begin{enumerate}
+    \item \textbf{Immutable Pilot:} Established baseline modular operator compilation and preliminary second-order gain; frozen untouched and excluded from confirmatory statistics.
+    \item \textbf{Phase~1 Frozen Confirmatory Suite (6 replications, zero code edits across worlds 101, 202, 303):} Added the exact $2\times 2$ factorial (\texttt{F00/F01/F10/F11}), co-active $K=1\to 8$ stress test, domain-agnostic IC-MDL ($\Delta\mathrm{NLL}$), Track~2 \texttt{SemCompWorld}, strengthened neuro-symbolic \texttt{B3b\_ExecLib\_Hybrid}, and exhaustive $|L|\in\{2,4,6,8\}$ scaling. Dual-threshold audit (\texttt{abs035} vs.\ \texttt{rel15}) and repaired orthogonal \texttt{L3B\_RS1} (removing an accidental \texttt{S1}-prefix overlap discovered on \texttt{w101}) are both explicitly reported.
+    \item \textbf{Phase~2 Opaque-Obstruction Diagnostic (\texttt{w101} $|L|=4$, preserved):} Revealed that opaque \texttt{BiEnc} and \texttt{Beam} routers collapse to $0.0\%$ R@5 on compiled LoRA operators invisible to the frozen backbone. Rather than silently discarding this failure, we preserved its JSON log verbatim and formalized the Opaque Black-Box Obstruction as Phase~2's first disappearance boundary.
+    \item \textbf{Phase~2 Frozen Bidirectional Scaling Suite (6 replications, zero code edits across worlds 101, 202, 303):} Compiled 40-operator worlds ($32$ bijective + $8$ non-invertible, inverse trace decoding cap raised to $128$ tokens to eliminate truncation), evaluated $|L|\in\{4,8,16,32\}$ and $p_{\mathrm{inv}}\in\{1.0, 0.5, 0.0\}$, and verified zero-leakage InfoNCE training of \texttt{MITM\_Learned} strictly on synthetic single-slot coordinate perturbations of self-play states.
+\end{enumerate}
+
+\subsection{Hyperparameters and Hardware Reproducibility}
+All LoRA operators use rank $r=12$, $\alpha=24$, targeting \texttt{q\_proj, v\_proj, gate\_proj, down\_proj} across the upper half of layers (layers $18\dots 35$ on \texttt{Qwen/Qwen3-4B}; layers $16\dots 31$ on \texttt{Meta-Llama-3.1-}\allowbreak\texttt{8B-Instruct}), trained in BF16 with AdamW ($\text{lr}=4\times 10^{-4}$, cosine schedule). \texttt{Qwen3-4B} replications executed on single NVIDIA L4 (24\,GB) GPUs; \texttt{Llama-3.1-8B-Instruct} replications executed on single NVIDIA A100 (40\,GB) GPUs. All analysis scripts, closed-form regime models, CPU unit tests, and figure generation scripts in the accompanying repository reproduce every table and figure directly from the synced raw JSON results in under 15 seconds on CPU.
+
+\end{document}

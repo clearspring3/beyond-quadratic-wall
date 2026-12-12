@@ -1,0 +1,2193 @@
+{
+  "model_id": "Qwen/Qwen3-4B",
+  "n_params_b": 4.022468096,
+  "world_seed": 101,
+  "rank": 12,
+  "n_ops": 32,
+  "lib_sizes": [
+    4,
+    8,
+    16,
+    32
+  ],
+  "atomic": {
+    "P1": {
+      "family": "rot_affine",
+      "ood_acc": 1.0,
+      "compile_tf": 1699.0905237504,
+      "infer_tf": 42.47726309376,
+      "wall_s": 52.77637928799999
+    },
+    "P2": {
+      "family": "cross_diff",
+      "ood_acc": 0.875,
+      "compile_tf": 1781.47067035648,
+      "infer_tf": 44.536766758912,
+      "wall_s": 55.29396328400003
+    },
+    "P3": {
+      "family": "parity_branch",
+      "ood_acc": 0.34375,
+      "compile_tf": 1771.17315203072,
+      "infer_tf": 44.279328800768,
+      "wall_s": 56.69552709300001
+    },
+    "P4": {
+      "family": "prefix_acc",
+      "ood_acc": 0.84375,
+      "compile_tf": 1760.87563370496,
+      "infer_tf": 44.021890842624,
+      "wall_s": 57.22516188000003
+    },
+    "P5": {
+      "family": "scale_perm",
+      "ood_acc": 1.0,
+      "compile_tf": 1781.47067035648,
+      "infer_tf": 44.536766758912,
+      "wall_s": 58.14042132499998
+    },
+    "P6": {
+      "family": "pair_fold",
+      "ood_acc": 0.9375,
+      "compile_tf": 1781.47067035648,
+      "infer_tf": 44.536766758912,
+      "wall_s": 58.196510968999974
+    },
+    "P7": {
+      "family": "thresh_twist",
+      "ood_acc": 0.96875,
+      "compile_tf": 1863.85081696256,
+      "infer_tf": 46.596270424064,
+      "wall_s": 58.21273728699998
+    },
+    "P8": {
+      "family": "weighted_mix",
+      "ood_acc": 0.15625,
+      "compile_tf": 1863.85081696256,
+      "infer_tf": 46.596270424064,
+      "wall_s": 58.218425223000054
+    },
+    "P9": {
+      "family": "rot_affine",
+      "ood_acc": 1.0,
+      "compile_tf": 1699.0905237504,
+      "infer_tf": 42.47726309376,
+      "wall_s": 54.227779252000005
+    },
+    "P10": {
+      "family": "cross_diff",
+      "ood_acc": 1.0,
+      "compile_tf": 1802.065707008,
+      "infer_tf": 45.0516426752,
+      "wall_s": 58.384421601999975
+    },
+    "P11": {
+      "family": "parity_branch",
+      "ood_acc": 1.0,
+      "compile_tf": 1791.76818868224,
+      "infer_tf": 44.794204717056,
+      "wall_s": 58.21444718700002
+    },
+    "P12": {
+      "family": "prefix_acc",
+      "ood_acc": 1.0,
+      "compile_tf": 1781.47067035648,
+      "infer_tf": 44.536766758912,
+      "wall_s": 58.206792135
+    },
+    "P13": {
+      "family": "scale_perm",
+      "ood_acc": 1.0,
+      "compile_tf": 1802.065707008,
+      "infer_tf": 45.0516426752,
+      "wall_s": 58.449821036
+    },
+    "P14": {
+      "family": "pair_fold",
+      "ood_acc": 1.0,
+      "compile_tf": 1802.065707008,
+      "infer_tf": 45.0516426752,
+      "wall_s": 58.306451336999885
+    },
+    "P15": {
+      "family": "thresh_twist",
+      "ood_acc": 0.96875,
+      "compile_tf": 1884.44585361408,
+      "infer_tf": 47.111146340352,
+      "wall_s": 58.83006136699987
+    },
+    "P16": {
+      "family": "weighted_mix",
+      "ood_acc": 0.625,
+      "compile_tf": 1884.44585361408,
+      "infer_tf": 47.111146340352,
+      "wall_s": 58.779072009999936
+    },
+    "P17": {
+      "family": "rot_affine",
+      "ood_acc": 1.0,
+      "compile_tf": 1719.68556040192,
+      "infer_tf": 42.992139010048,
+      "wall_s": 55.44136453700003
+    },
+    "P18": {
+      "family": "cross_diff",
+      "ood_acc": 0.90625,
+      "compile_tf": 1802.065707008,
+      "infer_tf": 45.0516426752,
+      "wall_s": 58.67594113900009
+    },
+    "P19": {
+      "family": "parity_branch",
+      "ood_acc": 0.96875,
+      "compile_tf": 1791.76818868224,
+      "infer_tf": 44.794204717056,
+      "wall_s": 58.16320373799999
+    },
+    "P20": {
+      "family": "prefix_acc",
+      "ood_acc": 0.96875,
+      "compile_tf": 1781.47067035648,
+      "infer_tf": 44.536766758912,
+      "wall_s": 58.19682610300015
+    },
+    "P21": {
+      "family": "scale_perm",
+      "ood_acc": 1.0,
+      "compile_tf": 1802.065707008,
+      "infer_tf": 45.0516426752,
+      "wall_s": 58.361142398000084
+    },
+    "P22": {
+      "family": "pair_fold",
+      "ood_acc": 1.0,
+      "compile_tf": 1802.065707008,
+      "infer_tf": 45.0516426752,
+      "wall_s": 58.315661240000054
+    },
+    "P23": {
+      "family": "thresh_twist",
+      "ood_acc": 0.9375,
+      "compile_tf": 1884.44585361408,
+      "infer_tf": 47.111146340352,
+      "wall_s": 58.980647653999995
+    },
+    "P24": {
+      "family": "weighted_mix",
+      "ood_acc": 0.3125,
+      "compile_tf": 1884.44585361408,
+      "infer_tf": 47.111146340352,
+      "wall_s": 59.016061734000004
+    },
+    "P25": {
+      "family": "rot_affine",
+      "ood_acc": 1.0,
+      "compile_tf": 1719.68556040192,
+      "infer_tf": 42.992139010048,
+      "wall_s": 55.44757511700004
+    },
+    "P26": {
+      "family": "cross_diff",
+      "ood_acc": 1.0,
+      "compile_tf": 1802.065707008,
+      "infer_tf": 45.0516426752,
+      "wall_s": 58.33501902900002
+    },
+    "P27": {
+      "family": "parity_branch",
+      "ood_acc": 1.0,
+      "compile_tf": 1791.76818868224,
+      "infer_tf": 44.794204717056,
+      "wall_s": 58.11126752899986
+    },
+    "P28": {
+      "family": "prefix_acc",
+      "ood_acc": 1.0,
+      "compile_tf": 1781.47067035648,
+      "infer_tf": 44.536766758912,
+      "wall_s": 58.12616309500004
+    },
+    "P29": {
+      "family": "scale_perm",
+      "ood_acc": 1.0,
+      "compile_tf": 1802.065707008,
+      "infer_tf": 45.0516426752,
+      "wall_s": 58.08925241899988
+    },
+    "P30": {
+      "family": "pair_fold",
+      "ood_acc": 1.0,
+      "compile_tf": 1802.065707008,
+      "infer_tf": 45.0516426752,
+      "wall_s": 58.61793702099999
+    },
+    "P31": {
+      "family": "thresh_twist",
+      "ood_acc": 0.96875,
+      "compile_tf": 1884.44585361408,
+      "infer_tf": 47.111146340352,
+      "wall_s": 58.91381964399989
+    },
+    "P32": {
+      "family": "weighted_mix",
+      "ood_acc": 0.34375,
+      "compile_tf": 1884.44585361408,
+      "infer_tf": 47.111146340352,
+      "wall_s": 58.76108618800026
+    }
+  },
+  "snapshots": {
+    "4": {
+      "L": 4,
+      "n_p_train": 12,
+      "n_p_test": 4,
+      "sig_extract_tf": 566.797934471168,
+      "router_train_tf": 0.4885515264,
+      "tasks": {
+        "L2_Comp_0": {
+          "kind": "L2_Comp",
+          "true_chain": [
+            "P1",
+            "P2"
+          ],
+          "routers": {
+            "Random_TopK": {
+              "rank": 8,
+              "recall_1": 0.0,
+              "recall_3": 0.0,
+              "recall_5": 0.0,
+              "recall_10": 1.0,
+              "verify": {
+                "found_chain": null,
+                "best_candidate": [
+                  "P1",
+                  "P3"
+                ],
+                "nll_base": 1.3196207483609517,
+                "best_gain": 0.04781752824783325,
+                "best_rel_gain": 0.03623581116561368,
+                "best_wins": 5,
+                "accepted_rel15": false,
+                "verify_gen_tokens": 9258,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 119.370763216896
+              },
+              "route_total_tf": 119.370763216896
+            },
+            "TaskVec_ZeroShot_Linear": {
+              "rank": 4,
+              "recall_1": 0.0,
+              "recall_3": 0.0,
+              "recall_5": 1.0,
+              "recall_10": 1.0,
+              "verify": {
+                "found_chain": [
+                  "P1",
+                  "P2"
+                ],
+                "best_candidate": [
+                  "P1",
+                  "P2"
+                ],
+                "nll_base": 1.3196207483609517,
+                "best_gain": 0.6088537573814391,
+                "best_rel_gain": 0.4613854079951926,
+                "best_wins": 6,
+                "accepted_rel15": true,
+                "verify_gen_tokens": 5112,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 86.016457764864
+              },
+              "route_rollout_tf": 37.89164946432,
+              "route_total_tf": 123.908107229184
+            },
+            "AmortRouter_BiEnc": {
+              "rank": 15,
+              "recall_1": 0.0,
+              "recall_3": 0.0,
+              "recall_5": 0.0,
+              "recall_10": 0.0,
+              "verify": {
+                "found_chain": null,
+                "best_candidate": [
+                  "P2",
+                  "P3"
+                ],
+                "nll_base": 1.3196207483609517,
+                "best_gain": 0.09768263498942042,
+                "best_rel_gain": 0.07402326396485363,
+                "best_wins": 5,
+                "accepted_rel15": false,
+                "verify_gen_tokens": 7170,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 102.572936448
+              },
+              "route_enc_tf": 1.255010045952,
+              "route_mlp_tf": 4.328706e-05,
+              "route_total_tf": 103.827989781012
+            },
+            "AmortRouter_Beam": {
+              "rank": 14,
+              "recall_1": 0.0,
+              "recall_3": 0.0,
+              "recall_5": 0.0,
+              "recall_10": 0.0,
+              "verify": {
+                "found_chain": null,
+                "best_candidate": [
+                  "P2",
+                  "P3"
+                ],
+                "nll_base": 1.3196207483609517,
+                "best_gain": 0.09768263498942042,
+                "best_rel_gain": 0.07402326396485363,
+                "best_wins": 5,
+                "accepted_rel15": false,
+                "verify_gen_tokens": 5118,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 86.064727382016
+              },
+              "route_enc_tf": 1.255010045952,
+              "route_rollout_tf": 37.89164946432,
+              "route_mlp_tf": 0.00012459274,
+              "route_total_tf": 125.211511485028
+            },
+            "AmortRouter_Linear1Hop": {
+              "rank": 11,
+              "recall_1": 0.0,
+              "recall_3": 0.0,
+              "recall_5": 0.0,
+              "recall_10": 0.0,
+              "verify": {
+                "found_chain": null,
+                "best_candidate": [
+                  "P2",
+                  "P3"
+                ],
+                "nll_base": 1.3196207483609517,
+                "best_gain": 0.09768263498942042,
+                "best_rel_gain": 0.07402326396485363,
+                "best_wins": 5,
+                "accepted_rel15": false,
+                "verify_gen_tokens": 5076,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 85.726840061952
+              },
+              "route_rollout_tf": 37.89164946432,
+              "route_mlp_tf": 3.2522272e-05,
+              "route_total_tf": 123.61852204854401
+            }
+          },
+          "exhaustive_direct": {
+            "found_chain": [
+              "P1",
+              "P2"
+            ],
+            "best_candidate": [
+              "P1",
+              "P2"
+            ],
+            "best_gain": 0.6088537573814391,
+            "best_rel_gain": 0.4613854079951926,
+            "accepted_rel15": true,
+            "exact_match": true,
+            "route_total_tf": 291.54848759808
+          }
+        },
+        "L2_Comp_1": {
+          "kind": "L2_Comp",
+          "true_chain": [
+            "P3",
+            "P3"
+          ],
+          "routers": {
+            "Random_TopK": {
+              "rank": 6,
+              "recall_1": 0.0,
+              "recall_3": 0.0,
+              "recall_5": 0.0,
+              "recall_10": 1.0,
+              "verify": {
+                "found_chain": null,
+                "best_candidate": [
+                  "P1",
+                  "P4"
+                ],
+                "nll_base": 1.338334282239278,
+                "best_gain": 0.04768141110738111,
+                "best_rel_gain": 0.03562743011230452,
+                "best_wins": 5,
+                "accepted_rel15": false,
+                "verify_gen_tokens": 9222,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 119.081145513984
+              },
+              "route_total_tf": 119.081145513984
+            },
+            "TaskVec_ZeroShot_Linear": {
+              "rank": 16,
+              "recall_1": 0.0,
+              "recall_3": 0.0,
+              "recall_5": 0.0,
+              "recall_10": 0.0,
+              "verify": {
+                "found_chain": null,
+                "best_candidate": [
+                  "P1",
+                  "P4"
+                ],
+                "nll_base": 1.338334282239278,
+                "best_gain": 0.04768141110738111,
+                "best_rel_gain": 0.03562743011230452,
+                "best_wins": 5,
+                "accepted_rel15": false,
+                "verify_gen_tokens": 5124,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 86.112996999168
+              },
+              "route_rollout_tf": 37.89164946432,
+              "route_total_tf": 124.004646463488
+            },
+            "AmortRouter_BiEnc": {
+              "rank": 12,
+              "recall_1": 0.0,
+              "recall_3": 0.0,
+              "recall_5": 0.0,
+              "recall_10": 0.0,
+              "verify": {
+                "found_chain": null,
+                "best_candidate": [
+                  "P2",
+                  "P1"
+                ],
+                "nll_base": 1.338334282239278,
+                "best_gain": 0.04174516598383571,
+                "best_rel_gain": 0.03119188272902074,
+                "best_wins": 4,
+                "accepted_rel15": false,
+                "verify_gen_tokens": 7170,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 102.572936448
+              },
+              "route_enc_tf": 1.255010045952,
+              "route_mlp_tf": 4.328706e-05,
+              "route_total_tf": 103.827989781012
+            },
+            "AmortRouter_Beam": {
+              "rank": 14,
+              "recall_1": 0.0,
+              "recall_3": 0.0,
+              "recall_5": 0.0,
+              "recall_10": 0.0,
+              "verify": {
+                "found_chain": null,
+                "best_candidate": [
+                  "P2",
+                  "P1"
+                ],
+                "nll_base": 1.338334282239278,
+                "best_gain": 0.04174516598383571,
+                "best_rel_gain": 0.03119188272902074,
+                "best_wins": 4,
+                "accepted_rel15": false,
+                "verify_gen_tokens": 5124,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 86.112996999168
+              },
+              "route_enc_tf": 1.255010045952,
+              "route_rollout_tf": 37.89164946432,
+              "route_mlp_tf": 0.00012459274,
+              "route_total_tf": 125.25978110218
+            },
+            "AmortRouter_Linear1Hop": {
+              "rank": 12,
+              "recall_1": 0.0,
+              "recall_3": 0.0,
+              "recall_5": 0.0,
+              "recall_10": 0.0,
+              "verify": {
+                "found_chain": null,
+                "best_candidate": [
+                  "P1",
+                  "P4"
+                ],
+                "nll_base": 1.338334282239278,
+                "best_gain": 0.04768141110738111,
+                "best_rel_gain": 0.03562743011230452,
+                "best_wins": 5,
+                "accepted_rel15": false,
+                "verify_gen_tokens": 5124,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 86.112996999168
+              },
+              "route_rollout_tf": 37.89164946432,
+              "route_mlp_tf": 3.2522272e-05,
+              "route_total_tf": 124.00467898576
+            }
+          },
+          "exhaustive_direct": null
+        },
+        "L2_Comp_2": {
+          "kind": "L2_Comp",
+          "true_chain": [
+            "P1",
+            "P1"
+          ],
+          "routers": {
+            "Random_TopK": {
+              "rank": 8,
+              "recall_1": 0.0,
+              "recall_3": 0.0,
+              "recall_5": 0.0,
+              "recall_10": 1.0,
+              "verify": {
+                "found_chain": null,
+                "best_candidate": [
+                  "P4",
+                  "P3"
+                ],
+                "nll_base": 1.1814927260080974,
+                "best_gain": -0.035017619530359756,
+                "best_rel_gain": -0.029638455455137318,
+                "best_wins": 2,
+                "accepted_rel15": false,
+                "verify_gen_tokens": 9204,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 118.936336662528
+              },
+              "route_total_tf": 118.936336662528
+            },
+            "TaskVec_ZeroShot_Linear": {
+              "rank": 11,
+              "recall_1": 0.0,
+              "recall_3": 0.0,
+              "recall_5": 0.0,
+              "recall_10": 0.0,
+              "verify": {
+                "found_chain": null,
+                "best_candidate": [
+                  "P4",
+                  "P3"
+                ],
+                "nll_base": 1.1814927260080974,
+                "best_gain": -0.035017619530359756,
+                "best_rel_gain": -0.029638455455137318,
+                "best_wins": 2,
+                "accepted_rel15": false,
+                "verify_gen_tokens": 5070,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 85.6785704448
+              },
+              "route_rollout_tf": 37.89164946432,
+              "route_total_tf": 123.57021990912
+            },
+            "AmortRouter_BiEnc": {
+              "rank": 13,
+              "recall_1": 0.0,
+              "recall_3": 0.0,
+              "recall_5": 0.0,
+              "recall_10": 0.0,
+              "verify": {
+                "found_chain": null,
+                "best_candidate": [
+                  "P4",
+                  "P4"
+                ],
+                "nll_base": 1.1814927260080974,
+                "best_gain": 0.09612880150477099,
+                "best_rel_gain": 0.08136216109392465,
+                "best_wins": 4,
+                "accepted_rel15": false,
+                "verify_gen_tokens": 7170,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 102.572936448
+              },
+              "route_enc_tf": 1.255010045952,
+              "route_mlp_tf": 4.328706e-05,
+              "route_total_tf": 103.827989781012
+            },
+            "AmortRouter_Beam": {
+              "rank": 13,
+              "recall_1": 0.0,
+              "recall_3": 0.0,
+              "recall_5": 0.0,
+              "recall_10": 0.0,
+              "verify": {
+                "found_chain": null,
+                "best_candidate": [
+                  "P4",
+                  "P3"
+                ],
+                "nll_base": 1.1814927260080974,
+                "best_gain": -0.035017619530359756,
+                "best_rel_gain": -0.029638455455137318,
+                "best_wins": 2,
+                "accepted_rel15": false,
+                "verify_gen_tokens": 5118,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 86.064727382016
+              },
+              "route_enc_tf": 1.255010045952,
+              "route_rollout_tf": 37.89164946432,
+              "route_mlp_tf": 0.00012459274,
+              "route_total_tf": 125.211511485028
+            },
+            "AmortRouter_Linear1Hop": {
+              "rank": 13,
+              "recall_1": 0.0,
+              "recall_3": 0.0,
+              "recall_5": 0.0,
+              "recall_10": 0.0,
+              "verify": {
+                "found_chain": null,
+                "best_candidate": [
+                  "P4",
+                  "P3"
+                ],
+                "nll_base": 1.1814927260080974,
+                "best_gain": -0.035017619530359756,
+                "best_rel_gain": -0.029638455455137318,
+                "best_wins": 2,
+                "accepted_rel15": false,
+                "verify_gen_tokens": 5082,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 85.775109679104
+              },
+              "route_rollout_tf": 37.89164946432,
+              "route_mlp_tf": 3.2522272e-05,
+              "route_total_tf": 123.666791665696
+            }
+          },
+          "exhaustive_direct": null
+        },
+        "L2_Comp_3": {
+          "kind": "L2_Comp",
+          "true_chain": [
+            "P3",
+            "P2"
+          ],
+          "routers": {
+            "Random_TopK": {
+              "rank": 15,
+              "recall_1": 0.0,
+              "recall_3": 0.0,
+              "recall_5": 0.0,
+              "recall_10": 0.0,
+              "verify": {
+                "found_chain": null,
+                "best_candidate": [
+                  "P4",
+                  "P3"
+                ],
+                "nll_base": 1.2659716606140137,
+                "best_gain": -0.0021441181500752027,
+                "best_rel_gain": -0.0016936541447027938,
+                "best_wins": 5,
+                "accepted_rel15": false,
+                "verify_gen_tokens": 9192,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 118.839797428224
+              },
+              "route_total_tf": 118.839797428224
+            },
+            "TaskVec_ZeroShot_Linear": {
+              "rank": 1,
+              "recall_1": 1.0,
+              "recall_3": 1.0,
+              "recall_5": 1.0,
+              "recall_10": 1.0,
+              "verify": {
+                "found_chain": [
+                  "P3",
+                  "P2"
+                ],
+                "best_candidate": [
+                  "P3",
+                  "P2"
+                ],
+                "nll_base": 1.2659716606140137,
+                "best_gain": 0.6019929796457291,
+                "best_rel_gain": 0.4755185272897453,
+                "best_wins": 5,
+                "accepted_rel15": true,
+                "verify_gen_tokens": 5124,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 86.112996999168
+              },
+              "route_rollout_tf": 37.89164946432,
+              "route_total_tf": 124.004646463488
+            },
+            "AmortRouter_BiEnc": {
+              "rank": 16,
+              "recall_1": 0.0,
+              "recall_3": 0.0,
+              "recall_5": 0.0,
+              "recall_10": 0.0,
+              "verify": {
+                "found_chain": null,
+                "best_candidate": [
+                  "P4",
+                  "P3"
+                ],
+                "nll_base": 1.2659716606140137,
+                "best_gain": -0.0021441181500752027,
+                "best_rel_gain": -0.0016936541447027938,
+                "best_wins": 5,
+                "accepted_rel15": false,
+                "verify_gen_tokens": 7170,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 102.572936448
+              },
+              "route_enc_tf": 1.255010045952,
+              "route_mlp_tf": 4.328706e-05,
+              "route_total_tf": 103.827989781012
+            },
+            "AmortRouter_Beam": {
+              "rank": 13,
+              "recall_1": 0.0,
+              "recall_3": 0.0,
+              "recall_5": 0.0,
+              "recall_10": 0.0,
+              "verify": {
+                "found_chain": null,
+                "best_candidate": [
+                  "P2",
+                  "P1"
+                ],
+                "nll_base": 1.2659716606140137,
+                "best_gain": -0.004607975482940674,
+                "best_rel_gain": -0.0036398725392523734,
+                "best_wins": 3,
+                "accepted_rel15": false,
+                "verify_gen_tokens": 5112,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 86.016457764864
+              },
+              "route_enc_tf": 1.255010045952,
+              "route_rollout_tf": 37.89164946432,
+              "route_mlp_tf": 0.00012459274,
+              "route_total_tf": 125.163241867876
+            },
+            "AmortRouter_Linear1Hop": {
+              "rank": 9,
+              "recall_1": 0.0,
+              "recall_3": 0.0,
+              "recall_5": 0.0,
+              "recall_10": 1.0,
+              "verify": {
+                "found_chain": null,
+                "best_candidate": [
+                  "P4",
+                  "P2"
+                ],
+                "nll_base": 1.2659716606140137,
+                "best_gain": -0.033787449200948005,
+                "best_rel_gain": -0.026688945931507366,
+                "best_wins": 2,
+                "accepted_rel15": false,
+                "verify_gen_tokens": 5154,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 86.354345084928
+              },
+              "route_rollout_tf": 37.89164946432,
+              "route_mlp_tf": 3.2522272e-05,
+              "route_total_tf": 124.24602707151999
+            }
+          },
+          "exhaustive_direct": null
+        },
+        "L3A_Shift_0": {
+          "kind": "L3A_Shift",
+          "true_chain": [
+            "P1",
+            "P2"
+          ],
+          "routers": {
+            "Random_TopK": {
+              "rank": 6,
+              "recall_1": 0.0,
+              "recall_3": 0.0,
+              "recall_5": 0.0,
+              "recall_10": 1.0,
+              "verify": {
+                "found_chain": null,
+                "best_candidate": [
+                  "P2",
+                  "P3"
+                ],
+                "nll_base": 1.2844329675038655,
+                "best_gain": 0.053107331196466934,
+                "best_rel_gain": 0.04134690757718122,
+                "best_wins": 3,
+                "accepted_rel15": false,
+                "verify_gen_tokens": 9192,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 118.839797428224
+              },
+              "route_total_tf": 118.839797428224
+            },
+            "TaskVec_ZeroShot_Linear": {
+              "rank": 13,
+              "recall_1": 0.0,
+              "recall_3": 0.0,
+              "recall_5": 0.0,
+              "recall_10": 0.0,
+              "verify": {
+                "found_chain": null,
+                "best_candidate": [
+                  "P3",
+                  "P2"
+                ],
+                "nll_base": 1.2844329675038655,
+                "best_gain": 0.04031906525293971,
+                "best_rel_gain": 0.03139055620107195,
+                "best_wins": 3,
+                "accepted_rel15": false,
+                "verify_gen_tokens": 5160,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 86.40261470208
+              },
+              "route_rollout_tf": 37.89164946432,
+              "route_total_tf": 124.2942641664
+            },
+            "AmortRouter_BiEnc": {
+              "rank": 15,
+              "recall_1": 0.0,
+              "recall_3": 0.0,
+              "recall_5": 0.0,
+              "recall_10": 0.0,
+              "verify": {
+                "found_chain": null,
+                "best_candidate": [
+                  "P2",
+                  "P1"
+                ],
+                "nll_base": 1.2844329675038655,
+                "best_gain": 0.1762838761011758,
+                "best_rel_gain": 0.13724645860169832,
+                "best_wins": 5,
+                "accepted_rel15": false,
+                "verify_gen_tokens": 7170,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 102.572936448
+              },
+              "route_enc_tf": 1.255010045952,
+              "route_mlp_tf": 4.328706e-05,
+              "route_total_tf": 103.827989781012
+            },
+            "AmortRouter_Beam": {
+              "rank": 10,
+              "recall_1": 0.0,
+              "recall_3": 0.0,
+              "recall_5": 0.0,
+              "recall_10": 1.0,
+              "verify": {
+                "found_chain": null,
+                "best_candidate": [
+                  "P2",
+                  "P1"
+                ],
+                "nll_base": 1.2844329675038655,
+                "best_gain": 0.1762838761011758,
+                "best_rel_gain": 0.13724645860169832,
+                "best_wins": 5,
+                "accepted_rel15": false,
+                "verify_gen_tokens": 5124,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 86.112996999168
+              },
+              "route_enc_tf": 1.255010045952,
+              "route_rollout_tf": 37.89164946432,
+              "route_mlp_tf": 0.00012459274,
+              "route_total_tf": 125.25978110218
+            },
+            "AmortRouter_Linear1Hop": {
+              "rank": 7,
+              "recall_1": 0.0,
+              "recall_3": 0.0,
+              "recall_5": 0.0,
+              "recall_10": 1.0,
+              "verify": {
+                "found_chain": null,
+                "best_candidate": [
+                  "P3",
+                  "P2"
+                ],
+                "nll_base": 1.2844329675038655,
+                "best_gain": 0.04031906525293971,
+                "best_rel_gain": 0.03139055620107195,
+                "best_wins": 3,
+                "accepted_rel15": false,
+                "verify_gen_tokens": 5154,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 86.354345084928
+              },
+              "route_rollout_tf": 37.89164946432,
+              "route_mlp_tf": 3.2522272e-05,
+              "route_total_tf": 124.24602707151999
+            }
+          },
+          "exhaustive_direct": {
+            "found_chain": [
+              "P1",
+              "P2"
+            ],
+            "best_candidate": [
+              "P1",
+              "P2"
+            ],
+            "best_gain": 0.49184500177701307,
+            "best_rel_gain": 0.38292773092927707,
+            "accepted_rel15": true,
+            "exact_match": true,
+            "route_total_tf": 291.54848759808
+          }
+        },
+        "L3A_Shift_1": {
+          "kind": "L3A_Shift",
+          "true_chain": [
+            "P3",
+            "P3"
+          ],
+          "routers": {
+            "Random_TopK": {
+              "rank": 7,
+              "recall_1": 0.0,
+              "recall_3": 0.0,
+              "recall_5": 0.0,
+              "recall_10": 1.0,
+              "verify": {
+                "found_chain": null,
+                "best_candidate": [
+                  "P1",
+                  "P1"
+                ],
+                "nll_base": 1.1860517263412476,
+                "best_gain": -0.017246266206105476,
+                "best_rel_gain": -0.01454090561404691,
+                "best_wins": 3,
+                "accepted_rel15": false,
+                "verify_gen_tokens": 8166,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 110.585692895232
+              },
+              "route_total_tf": 110.585692895232
+            },
+            "TaskVec_ZeroShot_Linear": {
+              "rank": 5,
+              "recall_1": 0.0,
+              "recall_3": 0.0,
+              "recall_5": 1.0,
+              "recall_10": 1.0,
+              "verify": {
+                "found_chain": [
+                  "P3",
+                  "P3"
+                ],
+                "best_candidate": [
+                  "P3",
+                  "P3"
+                ],
+                "nll_base": 1.1860517263412476,
+                "best_gain": 0.2043618758519491,
+                "best_rel_gain": 0.17230435343858744,
+                "best_wins": 5,
+                "accepted_rel15": true,
+                "verify_gen_tokens": 5130,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 86.16126661632
+              },
+              "route_rollout_tf": 37.89164946432,
+              "route_total_tf": 124.05291608064
+            },
+            "AmortRouter_BiEnc": {
+              "rank": 12,
+              "recall_1": 0.0,
+              "recall_3": 0.0,
+              "recall_5": 0.0,
+              "recall_10": 0.0,
+              "verify": {
+                "found_chain": null,
+                "best_candidate": [
+                  "P4",
+                  "P4"
+                ],
+                "nll_base": 1.1860517263412476,
+                "best_gain": -0.032234927018483406,
+                "best_rel_gain": -0.02717834838276595,
+                "best_wins": 2,
+                "accepted_rel15": false,
+                "verify_gen_tokens": 7170,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 102.572936448
+              },
+              "route_enc_tf": 1.255010045952,
+              "route_mlp_tf": 4.328706e-05,
+              "route_total_tf": 103.827989781012
+            },
+            "AmortRouter_Beam": {
+              "rank": 13,
+              "recall_1": 0.0,
+              "recall_3": 0.0,
+              "recall_5": 0.0,
+              "recall_10": 0.0,
+              "verify": {
+                "found_chain": null,
+                "best_candidate": [
+                  "P2",
+                  "P4"
+                ],
+                "nll_base": 1.1860517263412476,
+                "best_gain": -0.053529540697733635,
+                "best_rel_gain": -0.045132551564898836,
+                "best_wins": 3,
+                "accepted_rel15": false,
+                "verify_gen_tokens": 5118,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 86.064727382016
+              },
+              "route_enc_tf": 1.255010045952,
+              "route_rollout_tf": 37.89164946432,
+              "route_mlp_tf": 0.00012459274,
+              "route_total_tf": 125.211511485028
+            },
+            "AmortRouter_Linear1Hop": {
+              "rank": 6,
+              "recall_1": 0.0,
+              "recall_3": 0.0,
+              "recall_5": 0.0,
+              "recall_10": 1.0,
+              "verify": {
+                "found_chain": null,
+                "best_candidate": [
+                  "P4",
+                  "P3"
+                ],
+                "nll_base": 1.1860517263412476,
+                "best_gain": -0.06816248099009203,
+                "best_rel_gain": -0.057470074429519874,
+                "best_wins": 2,
+                "accepted_rel15": false,
+                "verify_gen_tokens": 5082,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 85.775109679104
+              },
+              "route_rollout_tf": 37.89164946432,
+              "route_mlp_tf": 3.2522272e-05,
+              "route_total_tf": 123.666791665696
+            }
+          },
+          "exhaustive_direct": null
+        },
+        "L3A_Shift_2": {
+          "kind": "L3A_Shift",
+          "true_chain": [
+            "P1",
+            "P1"
+          ],
+          "routers": {
+            "Random_TopK": {
+              "rank": 3,
+              "recall_1": 0.0,
+              "recall_3": 1.0,
+              "recall_5": 1.0,
+              "recall_10": 1.0,
+              "verify": {
+                "found_chain": [
+                  "P1",
+                  "P1"
+                ],
+                "best_candidate": [
+                  "P1",
+                  "P1"
+                ],
+                "nll_base": 1.123377760251363,
+                "best_gain": 0.3049804369608561,
+                "best_rel_gain": 0.27148520092886186,
+                "best_wins": 6,
+                "accepted_rel15": true,
+                "verify_gen_tokens": 8094,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 110.006457489408
+              },
+              "route_total_tf": 110.006457489408
+            },
+            "TaskVec_ZeroShot_Linear": {
+              "rank": 11,
+              "recall_1": 0.0,
+              "recall_3": 0.0,
+              "recall_5": 0.0,
+              "recall_10": 0.0,
+              "verify": {
+                "found_chain": null,
+                "best_candidate": [
+                  "P3",
+                  "P1"
+                ],
+                "nll_base": 1.123377760251363,
+                "best_gain": -0.08897073070208239,
+                "best_rel_gain": -0.0791992986243333,
+                "best_wins": 2,
+                "accepted_rel15": false,
+                "verify_gen_tokens": 5118,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 86.064727382016
+              },
+              "route_rollout_tf": 37.89164946432,
+              "route_total_tf": 123.956376846336
+            },
+            "AmortRouter_BiEnc": {
+              "rank": 13,
+              "recall_1": 0.0,
+              "recall_3": 0.0,
+              "recall_5": 0.0,
+              "recall_10": 0.0,
+              "verify": {
+                "found_chain": null,
+                "best_candidate": [
+                  "P4",
+                  "P4"
+                ],
+                "nll_base": 1.123377760251363,
+                "best_gain": -0.02580278118451451,
+                "best_rel_gain": -0.022968926480030166,
+                "best_wins": 1,
+                "accepted_rel15": false,
+                "verify_gen_tokens": 7170,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 102.572936448
+              },
+              "route_enc_tf": 1.255010045952,
+              "route_mlp_tf": 4.328706e-05,
+              "route_total_tf": 103.827989781012
+            },
+            "AmortRouter_Beam": {
+              "rank": 11,
+              "recall_1": 0.0,
+              "recall_3": 0.0,
+              "recall_5": 0.0,
+              "recall_10": 0.0,
+              "verify": {
+                "found_chain": null,
+                "best_candidate": [
+                  "P2",
+                  "P1"
+                ],
+                "nll_base": 1.123377760251363,
+                "best_gain": -0.1548277338345847,
+                "best_rel_gain": -0.13782339237331973,
+                "best_wins": 2,
+                "accepted_rel15": false,
+                "verify_gen_tokens": 5118,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 86.064727382016
+              },
+              "route_enc_tf": 1.255010045952,
+              "route_rollout_tf": 37.89164946432,
+              "route_mlp_tf": 0.00012459274,
+              "route_total_tf": 125.211511485028
+            },
+            "AmortRouter_Linear1Hop": {
+              "rank": 4,
+              "recall_1": 0.0,
+              "recall_3": 0.0,
+              "recall_5": 1.0,
+              "recall_10": 1.0,
+              "verify": {
+                "found_chain": [
+                  "P1",
+                  "P1"
+                ],
+                "best_candidate": [
+                  "P1",
+                  "P1"
+                ],
+                "nll_base": 1.123377760251363,
+                "best_gain": 0.3049804369608561,
+                "best_rel_gain": 0.27148520092886186,
+                "best_wins": 6,
+                "accepted_rel15": true,
+                "verify_gen_tokens": 5118,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 86.064727382016
+              },
+              "route_rollout_tf": 37.89164946432,
+              "route_mlp_tf": 3.2522272e-05,
+              "route_total_tf": 123.956409368608
+            }
+          },
+          "exhaustive_direct": null
+        },
+        "L3A_Cond_0": {
+          "kind": "L3A_Cond",
+          "true_chain": [
+            "P3",
+            "P2"
+          ],
+          "routers": {
+            "Random_TopK": {
+              "rank": 12,
+              "recall_1": 0.0,
+              "recall_3": 0.0,
+              "recall_5": 0.0,
+              "recall_10": 0.0,
+              "verify": {
+                "found_chain": null,
+                "best_candidate": [
+                  "P4",
+                  "P1"
+                ],
+                "nll_base": 1.3091038862864177,
+                "best_gain": 0.04939756790796923,
+                "best_rel_gain": 0.03773387920197617,
+                "best_wins": 5,
+                "accepted_rel15": false,
+                "verify_gen_tokens": 8166,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 110.585692895232
+              },
+              "route_total_tf": 110.585692895232
+            },
+            "TaskVec_ZeroShot_Linear": {
+              "rank": 5,
+              "recall_1": 0.0,
+              "recall_3": 0.0,
+              "recall_5": 1.0,
+              "recall_10": 1.0,
+              "verify": {
+                "found_chain": [
+                  "P3",
+                  "P2"
+                ],
+                "best_candidate": [
+                  "P3",
+                  "P2"
+                ],
+                "nll_base": 1.3091038862864177,
+                "best_gain": 0.47620629270871484,
+                "best_rel_gain": 0.3637650897665474,
+                "best_wins": 6,
+                "accepted_rel15": true,
+                "verify_gen_tokens": 5124,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 86.112996999168
+              },
+              "route_rollout_tf": 37.89164946432,
+              "route_total_tf": 124.004646463488
+            },
+            "AmortRouter_BiEnc": {
+              "rank": 16,
+              "recall_1": 0.0,
+              "recall_3": 0.0,
+              "recall_5": 0.0,
+              "recall_10": 0.0,
+              "verify": {
+                "found_chain": null,
+                "best_candidate": [
+                  "P2",
+                  "P3"
+                ],
+                "nll_base": 1.3091038862864177,
+                "best_gain": 0.012291868527730454,
+                "best_rel_gain": 0.009389528712346306,
+                "best_wins": 3,
+                "accepted_rel15": false,
+                "verify_gen_tokens": 7170,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 102.572936448
+              },
+              "route_enc_tf": 1.255010045952,
+              "route_mlp_tf": 4.328706e-05,
+              "route_total_tf": 103.827989781012
+            },
+            "AmortRouter_Beam": {
+              "rank": 11,
+              "recall_1": 0.0,
+              "recall_3": 0.0,
+              "recall_5": 0.0,
+              "recall_10": 0.0,
+              "verify": {
+                "found_chain": null,
+                "best_candidate": [
+                  "P2",
+                  "P2"
+                ],
+                "nll_base": 1.3091038862864177,
+                "best_gain": 0.028222044308980454,
+                "best_rel_gain": 0.02155829235908767,
+                "best_wins": 5,
+                "accepted_rel15": false,
+                "verify_gen_tokens": 5112,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 86.016457764864
+              },
+              "route_enc_tf": 1.255010045952,
+              "route_rollout_tf": 37.89164946432,
+              "route_mlp_tf": 0.00012459274,
+              "route_total_tf": 125.163241867876
+            },
+            "AmortRouter_Linear1Hop": {
+              "rank": 6,
+              "recall_1": 0.0,
+              "recall_3": 0.0,
+              "recall_5": 0.0,
+              "recall_10": 1.0,
+              "verify": {
+                "found_chain": null,
+                "best_candidate": [
+                  "P4",
+                  "P2"
+                ],
+                "nll_base": 1.3091038862864177,
+                "best_gain": 0.03830307722091675,
+                "best_rel_gain": 0.02925900505083097,
+                "best_wins": 5,
+                "accepted_rel15": false,
+                "verify_gen_tokens": 5142,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 86.257805850624
+              },
+              "route_rollout_tf": 37.89164946432,
+              "route_mlp_tf": 3.2522272e-05,
+              "route_total_tf": 124.14948783721599
+            }
+          },
+          "exhaustive_direct": {
+            "found_chain": [
+              "P3",
+              "P2"
+            ],
+            "best_candidate": [
+              "P3",
+              "P2"
+            ],
+            "best_gain": 0.47620629270871484,
+            "best_rel_gain": 0.3637650897665474,
+            "accepted_rel15": true,
+            "exact_match": true,
+            "route_total_tf": 291.54848759808
+          }
+        },
+        "L3A_Cond_1": {
+          "kind": "L3A_Cond",
+          "true_chain": [
+            "P1",
+            "P2"
+          ],
+          "routers": {
+            "Random_TopK": {
+              "rank": 1,
+              "recall_1": 1.0,
+              "recall_3": 1.0,
+              "recall_5": 1.0,
+              "recall_10": 1.0,
+              "verify": {
+                "found_chain": [
+                  "P1",
+                  "P2"
+                ],
+                "best_candidate": [
+                  "P1",
+                  "P2"
+                ],
+                "nll_base": 1.3919864892959595,
+                "best_gain": 0.6565198202927908,
+                "best_rel_gain": 0.4716423796791635,
+                "best_wins": 6,
+                "accepted_rel15": true,
+                "verify_gen_tokens": 9162,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 118.598449342464
+              },
+              "route_total_tf": 118.598449342464
+            },
+            "TaskVec_ZeroShot_Linear": {
+              "rank": 11,
+              "recall_1": 0.0,
+              "recall_3": 0.0,
+              "recall_5": 0.0,
+              "recall_10": 0.0,
+              "verify": {
+                "found_chain": null,
+                "best_candidate": [
+                  "P2",
+                  "P1"
+                ],
+                "nll_base": 1.3919864892959595,
+                "best_gain": 0.09332235654195142,
+                "best_rel_gain": 0.06704257351603471,
+                "best_wins": 6,
+                "accepted_rel15": false,
+                "verify_gen_tokens": 5124,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 86.112996999168
+              },
+              "route_rollout_tf": 37.89164946432,
+              "route_total_tf": 124.004646463488
+            },
+            "AmortRouter_BiEnc": {
+              "rank": 15,
+              "recall_1": 0.0,
+              "recall_3": 0.0,
+              "recall_5": 0.0,
+              "recall_10": 0.0,
+              "verify": {
+                "found_chain": null,
+                "best_candidate": [
+                  "P2",
+                  "P1"
+                ],
+                "nll_base": 1.3919864892959595,
+                "best_gain": 0.09332235654195142,
+                "best_rel_gain": 0.06704257351603471,
+                "best_wins": 6,
+                "accepted_rel15": false,
+                "verify_gen_tokens": 7170,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 102.572936448
+              },
+              "route_enc_tf": 1.255010045952,
+              "route_mlp_tf": 4.328706e-05,
+              "route_total_tf": 103.827989781012
+            },
+            "AmortRouter_Beam": {
+              "rank": 9,
+              "recall_1": 0.0,
+              "recall_3": 0.0,
+              "recall_5": 0.0,
+              "recall_10": 1.0,
+              "verify": {
+                "found_chain": null,
+                "best_candidate": [
+                  "P2",
+                  "P1"
+                ],
+                "nll_base": 1.3919864892959595,
+                "best_gain": 0.09332235654195142,
+                "best_rel_gain": 0.06704257351603471,
+                "best_wins": 6,
+                "accepted_rel15": false,
+                "verify_gen_tokens": 5112,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 86.016457764864
+              },
+              "route_enc_tf": 1.255010045952,
+              "route_rollout_tf": 37.89164946432,
+              "route_mlp_tf": 0.00012459274,
+              "route_total_tf": 125.163241867876
+            },
+            "AmortRouter_Linear1Hop": {
+              "rank": 4,
+              "recall_1": 0.0,
+              "recall_3": 0.0,
+              "recall_5": 1.0,
+              "recall_10": 1.0,
+              "verify": {
+                "found_chain": [
+                  "P1",
+                  "P2"
+                ],
+                "best_candidate": [
+                  "P1",
+                  "P2"
+                ],
+                "nll_base": 1.3919864892959595,
+                "best_gain": 0.6565198202927908,
+                "best_rel_gain": 0.4716423796791635,
+                "best_wins": 6,
+                "accepted_rel15": true,
+                "verify_gen_tokens": 5130,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 86.16126661632
+              },
+              "route_rollout_tf": 37.89164946432,
+              "route_mlp_tf": 3.2522272e-05,
+              "route_total_tf": 124.05294860291201
+            }
+          },
+          "exhaustive_direct": null
+        },
+        "L3A_Cond_2": {
+          "kind": "L3A_Cond",
+          "true_chain": [
+            "P3",
+            "P3"
+          ],
+          "routers": {
+            "Random_TopK": {
+              "rank": 15,
+              "recall_1": 0.0,
+              "recall_3": 0.0,
+              "recall_5": 0.0,
+              "recall_10": 0.0,
+              "verify": {
+                "found_chain": null,
+                "best_candidate": [
+                  "P4",
+                  "P2"
+                ],
+                "nll_base": 1.33119402329127,
+                "best_gain": 0.023457646369934082,
+                "best_rel_gain": 0.017621508179504097,
+                "best_wins": 4,
+                "accepted_rel15": false,
+                "verify_gen_tokens": 8130,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 110.29607519232
+              },
+              "route_total_tf": 110.29607519232
+            },
+            "TaskVec_ZeroShot_Linear": {
+              "rank": 4,
+              "recall_1": 0.0,
+              "recall_3": 0.0,
+              "recall_5": 1.0,
+              "recall_10": 1.0,
+              "verify": {
+                "found_chain": [
+                  "P3",
+                  "P3"
+                ],
+                "best_candidate": [
+                  "P3",
+                  "P3"
+                ],
+                "nll_base": 1.33119402329127,
+                "best_gain": 0.5671403408050538,
+                "best_rel_gain": 0.42603882746021127,
+                "best_wins": 6,
+                "accepted_rel15": true,
+                "verify_gen_tokens": 5130,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 86.16126661632
+              },
+              "route_rollout_tf": 37.89164946432,
+              "route_total_tf": 124.05291608064
+            },
+            "AmortRouter_BiEnc": {
+              "rank": 12,
+              "recall_1": 0.0,
+              "recall_3": 0.0,
+              "recall_5": 0.0,
+              "recall_10": 0.0,
+              "verify": {
+                "found_chain": null,
+                "best_candidate": [
+                  "P4",
+                  "P3"
+                ],
+                "nll_base": 1.33119402329127,
+                "best_gain": 0.02611243724822998,
+                "best_rel_gain": 0.01961580114645428,
+                "best_wins": 5,
+                "accepted_rel15": false,
+                "verify_gen_tokens": 7170,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 102.572936448
+              },
+              "route_enc_tf": 1.255010045952,
+              "route_mlp_tf": 4.328706e-05,
+              "route_total_tf": 103.827989781012
+            },
+            "AmortRouter_Beam": {
+              "rank": 10,
+              "recall_1": 0.0,
+              "recall_3": 0.0,
+              "recall_5": 0.0,
+              "recall_10": 1.0,
+              "verify": {
+                "found_chain": null,
+                "best_candidate": [
+                  "P4",
+                  "P3"
+                ],
+                "nll_base": 1.33119402329127,
+                "best_gain": 0.02611243724822998,
+                "best_rel_gain": 0.01961580114645428,
+                "best_wins": 5,
+                "accepted_rel15": false,
+                "verify_gen_tokens": 5118,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 86.064727382016
+              },
+              "route_enc_tf": 1.255010045952,
+              "route_rollout_tf": 37.89164946432,
+              "route_mlp_tf": 0.00012459274,
+              "route_total_tf": 125.211511485028
+            },
+            "AmortRouter_Linear1Hop": {
+              "rank": 4,
+              "recall_1": 0.0,
+              "recall_3": 0.0,
+              "recall_5": 1.0,
+              "recall_10": 1.0,
+              "verify": {
+                "found_chain": [
+                  "P3",
+                  "P3"
+                ],
+                "best_candidate": [
+                  "P3",
+                  "P3"
+                ],
+                "nll_base": 1.33119402329127,
+                "best_gain": 0.5671403408050538,
+                "best_rel_gain": 0.42603882746021127,
+                "best_wins": 6,
+                "accepted_rel15": true,
+                "verify_gen_tokens": 5076,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 85.726840061952
+              },
+              "route_rollout_tf": 37.89164946432,
+              "route_mlp_tf": 3.2522272e-05,
+              "route_total_tf": 123.61852204854401
+            }
+          },
+          "exhaustive_direct": null
+        },
+        "L3A_Perm_0": {
+          "kind": "L3A_Perm",
+          "true_chain": [
+            "P1",
+            "P1"
+          ],
+          "routers": {
+            "Random_TopK": {
+              "rank": 4,
+              "recall_1": 0.0,
+              "recall_3": 0.0,
+              "recall_5": 1.0,
+              "recall_10": 1.0,
+              "verify": {
+                "found_chain": null,
+                "best_candidate": [
+                  "P4",
+                  "P1"
+                ],
+                "nll_base": 1.2563582460085552,
+                "best_gain": -0.004324654738108169,
+                "best_rel_gain": -0.003442214632528245,
+                "best_wins": 3,
+                "accepted_rel15": false,
+                "verify_gen_tokens": 8130,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 110.29607519232
+              },
+              "route_total_tf": 110.29607519232
+            },
+            "TaskVec_ZeroShot_Linear": {
+              "rank": 9,
+              "recall_1": 0.0,
+              "recall_3": 0.0,
+              "recall_5": 0.0,
+              "recall_10": 1.0,
+              "verify": {
+                "found_chain": null,
+                "best_candidate": [
+                  "P2",
+                  "P4"
+                ],
+                "nll_base": 1.2563582460085552,
+                "best_gain": -0.020258357127507454,
+                "best_rel_gain": -0.01612466602728017,
+                "best_wins": 3,
+                "accepted_rel15": false,
+                "verify_gen_tokens": 5130,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 86.16126661632
+              },
+              "route_rollout_tf": 37.89164946432,
+              "route_total_tf": 124.05291608064
+            },
+            "AmortRouter_BiEnc": {
+              "rank": 13,
+              "recall_1": 0.0,
+              "recall_3": 0.0,
+              "recall_5": 0.0,
+              "recall_10": 0.0,
+              "verify": {
+                "found_chain": null,
+                "best_candidate": [
+                  "P2",
+                  "P4"
+                ],
+                "nll_base": 1.2563582460085552,
+                "best_gain": -0.020258357127507454,
+                "best_rel_gain": -0.01612466602728017,
+                "best_wins": 3,
+                "accepted_rel15": false,
+                "verify_gen_tokens": 7170,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 102.572936448
+              },
+              "route_enc_tf": 1.255010045952,
+              "route_mlp_tf": 4.328706e-05,
+              "route_total_tf": 103.827989781012
+            },
+            "AmortRouter_Beam": {
+              "rank": 12,
+              "recall_1": 0.0,
+              "recall_3": 0.0,
+              "recall_5": 0.0,
+              "recall_10": 0.0,
+              "verify": {
+                "found_chain": null,
+                "best_candidate": [
+                  "P2",
+                  "P4"
+                ],
+                "nll_base": 1.2563582460085552,
+                "best_gain": -0.020258357127507454,
+                "best_rel_gain": -0.01612466602728017,
+                "best_wins": 3,
+                "accepted_rel15": false,
+                "verify_gen_tokens": 5112,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 86.016457764864
+              },
+              "route_enc_tf": 1.255010045952,
+              "route_rollout_tf": 37.89164946432,
+              "route_mlp_tf": 0.00012459274,
+              "route_total_tf": 125.163241867876
+            },
+            "AmortRouter_Linear1Hop": {
+              "rank": 6,
+              "recall_1": 0.0,
+              "recall_3": 0.0,
+              "recall_5": 0.0,
+              "recall_10": 1.0,
+              "verify": {
+                "found_chain": null,
+                "best_candidate": [
+                  "P3",
+                  "P4"
+                ],
+                "nll_base": 1.2563582460085552,
+                "best_gain": -0.0076010823249816895,
+                "best_rel_gain": -0.006050091483961916,
+                "best_wins": 2,
+                "accepted_rel15": false,
+                "verify_gen_tokens": 5142,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 86.257805850624
+              },
+              "route_rollout_tf": 37.89164946432,
+              "route_mlp_tf": 3.2522272e-05,
+              "route_total_tf": 124.14948783721599
+            }
+          },
+          "exhaustive_direct": null
+        },
+        "L3A_Perm_1": {
+          "kind": "L3A_Perm",
+          "true_chain": [
+            "P3",
+            "P2"
+          ],
+          "routers": {
+            "Random_TopK": {
+              "rank": 5,
+              "recall_1": 0.0,
+              "recall_3": 0.0,
+              "recall_5": 1.0,
+              "recall_10": 1.0,
+              "verify": {
+                "found_chain": null,
+                "best_candidate": [
+                  "P3",
+                  "P2"
+                ],
+                "nll_base": 1.2998907566070557,
+                "best_gain": 0.017678161462147957,
+                "best_rel_gain": 0.013599728571261694,
+                "best_wins": 3,
+                "accepted_rel15": false,
+                "verify_gen_tokens": 7140,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 102.33158836224
+              },
+              "route_total_tf": 102.33158836224
+            },
+            "TaskVec_ZeroShot_Linear": {
+              "rank": 9,
+              "recall_1": 0.0,
+              "recall_3": 0.0,
+              "recall_5": 0.0,
+              "recall_10": 1.0,
+              "verify": {
+                "found_chain": null,
+                "best_candidate": [
+                  "P1",
+                  "P4"
+                ],
+                "nll_base": 1.2998907566070557,
+                "best_gain": 0.015342394510905022,
+                "best_rel_gain": 0.011802833763470539,
+                "best_wins": 3,
+                "accepted_rel15": false,
+                "verify_gen_tokens": 5070,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 85.6785704448
+              },
+              "route_rollout_tf": 37.89164946432,
+              "route_total_tf": 123.57021990912
+            },
+            "AmortRouter_BiEnc": {
+              "rank": 16,
+              "recall_1": 0.0,
+              "recall_3": 0.0,
+              "recall_5": 0.0,
+              "recall_10": 0.0,
+              "verify": {
+                "found_chain": null,
+                "best_candidate": [
+                  "P2",
+                  "P1"
+                ],
+                "nll_base": 1.2998907566070557,
+                "best_gain": -0.007989207903544182,
+                "best_rel_gain": -0.006146061015463657,
+                "best_wins": 2,
+                "accepted_rel15": false,
+                "verify_gen_tokens": 7170,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 102.572936448
+              },
+              "route_enc_tf": 1.255010045952,
+              "route_mlp_tf": 4.328706e-05,
+              "route_total_tf": 103.827989781012
+            },
+            "AmortRouter_Beam": {
+              "rank": 14,
+              "recall_1": 0.0,
+              "recall_3": 0.0,
+              "recall_5": 0.0,
+              "recall_10": 0.0,
+              "verify": {
+                "found_chain": null,
+                "best_candidate": [
+                  "P2",
+                  "P1"
+                ],
+                "nll_base": 1.2998907566070557,
+                "best_gain": -0.007989207903544182,
+                "best_rel_gain": -0.006146061015463657,
+                "best_wins": 2,
+                "accepted_rel15": false,
+                "verify_gen_tokens": 5118,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 86.064727382016
+              },
+              "route_enc_tf": 1.255010045952,
+              "route_rollout_tf": 37.89164946432,
+              "route_mlp_tf": 0.00012459274,
+              "route_total_tf": 125.211511485028
+            },
+            "AmortRouter_Linear1Hop": {
+              "rank": 8,
+              "recall_1": 0.0,
+              "recall_3": 0.0,
+              "recall_5": 0.0,
+              "recall_10": 1.0,
+              "verify": {
+                "found_chain": null,
+                "best_candidate": [
+                  "P1",
+                  "P3"
+                ],
+                "nll_base": 1.2998907566070557,
+                "best_gain": 0.013531168301900154,
+                "best_rel_gain": 0.01040946574404367,
+                "best_wins": 5,
+                "accepted_rel15": false,
+                "verify_gen_tokens": 5076,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 85.726840061952
+              },
+              "route_rollout_tf": 37.89164946432,
+              "route_mlp_tf": 3.2522272e-05,
+              "route_total_tf": 123.61852204854401
+            }
+          },
+          "exhaustive_direct": null
+        },
+        "L3B_R_sort": {
+          "kind": "L3B_Orth",
+          "true_chain": null,
+          "routers": {
+            "Random_TopK": {
+              "rank": null,
+              "recall_1": null,
+              "recall_3": null,
+              "recall_5": null,
+              "recall_10": null,
+              "verify": {
+                "found_chain": null,
+                "best_candidate": [
+                  "P2",
+                  "P2"
+                ],
+                "nll_base": 0.521909718712171,
+                "best_gain": -0.5999530802170435,
+                "best_rel_gain": -1.1495342177138357,
+                "best_wins": 0,
+                "accepted_rel15": false,
+                "verify_gen_tokens": 8262,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 111.358006769664
+              },
+              "route_total_tf": 111.358006769664
+            },
+            "TaskVec_ZeroShot_Linear": {
+              "rank": null,
+              "recall_1": null,
+              "recall_3": null,
+              "recall_5": null,
+              "recall_10": null,
+              "verify": {
+                "found_chain": null,
+                "best_candidate": [
+                  "P1",
+                  "P1"
+                ],
+                "nll_base": 0.521909718712171,
+                "best_gain": -0.6358987440665563,
+                "best_rel_gain": -1.2184075545396185,
+                "best_wins": 0,
+                "accepted_rel15": false,
+                "verify_gen_tokens": 5070,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 85.6785704448
+              },
+              "route_rollout_tf": 37.89164946432,
+              "route_total_tf": 123.57021990912
+            },
+            "AmortRouter_BiEnc": {
+              "rank": null,
+              "recall_1": null,
+              "recall_3": null,
+              "recall_5": null,
+              "recall_10": null,
+              "verify": {
+                "found_chain": null,
+                "best_candidate": [
+                  "P4",
+                  "P3"
+                ],
+                "nll_base": 0.521909718712171,
+                "best_gain": -0.6925650189320246,
+                "best_rel_gain": -1.3269824149681502,
+                "best_wins": 0,
+                "accepted_rel15": false,
+                "verify_gen_tokens": 7170,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 102.572936448
+              },
+              "route_enc_tf": 1.255010045952,
+              "route_mlp_tf": 4.328706e-05,
+              "route_total_tf": 103.827989781012
+            },
+            "AmortRouter_Beam": {
+              "rank": null,
+              "recall_1": null,
+              "recall_3": null,
+              "recall_5": null,
+              "recall_10": null,
+              "verify": {
+                "found_chain": null,
+                "best_candidate": [
+                  "P2",
+                  "P2"
+                ],
+                "nll_base": 0.521909718712171,
+                "best_gain": -0.5999530802170435,
+                "best_rel_gain": -1.1495342177138357,
+                "best_wins": 0,
+                "accepted_rel15": false,
+                "verify_gen_tokens": 5118,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 86.064727382016
+              },
+              "route_enc_tf": 1.255010045952,
+              "route_rollout_tf": 37.89164946432,
+              "route_mlp_tf": 0.00012459274,
+              "route_total_tf": 125.211511485028
+            },
+            "AmortRouter_Linear1Hop": {
+              "rank": null,
+              "recall_1": null,
+              "recall_3": null,
+              "recall_5": null,
+              "recall_10": null,
+              "verify": {
+                "found_chain": null,
+                "best_candidate": [
+                  "P1",
+                  "P1"
+                ],
+                "nll_base": 0.521909718712171,
+                "best_gain": -0.6358987440665563,
+                "best_rel_gain": -1.2184075545396185,
+                "best_wins": 0,
+                "accepted_rel15": false,
+                "verify_gen_tokens": 5070,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 85.6785704448
+              },
+              "route_rollout_tf": 37.89164946432,
+              "route_mlp_tf": 3.2522272e-05,
+              "route_total_tf": 123.57025243139199
+            }
+          },
+          "exhaustive_direct": {
+            "found_chain": null,
+            "best_candidate": [
+              "P2",
+              "P2"
+            ],
+            "best_gain": -0.5999530802170435,
+            "best_rel_gain": -1.1495342177138357,
+            "accepted_rel15": false,
+            "exact_match": null,
+            "route_total_tf": 291.54848759808
+          }
+        },
+        "L3B_R_xor": {
+          "kind": "L3B_Orth",
+          "true_chain": null,
+          "routers": {
+            "Random_TopK": {
+              "rank": null,
+              "recall_1": null,
+              "recall_3": null,
+              "recall_5": null,
+              "recall_10": null,
+              "verify": {
+                "found_chain": null,
+                "best_candidate": [
+                  "P1",
+                  "P3"
+                ],
+                "nll_base": 1.3092637658119202,
+                "best_gain": 0.03545393546422315,
+                "best_rel_gain": 0.02707929172868916,
+                "best_wins": 4,
+                "accepted_rel15": false,
+                "verify_gen_tokens": 9156,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 118.550179725312
+              },
+              "route_total_tf": 118.550179725312
+            },
+            "TaskVec_ZeroShot_Linear": {
+              "rank": null,
+              "recall_1": null,
+              "recall_3": null,
+              "recall_5": null,
+              "recall_10": null,
+              "verify": {
+                "found_chain": null,
+                "best_candidate": [
+                  "P1",
+                  "P3"
+                ],
+                "nll_base": 1.3092637658119202,
+                "best_gain": 0.03545393546422315,
+                "best_rel_gain": 0.02707929172868916,
+                "best_wins": 4,
+                "accepted_rel15": false,
+                "verify_gen_tokens": 5070,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 85.6785704448
+              },
+              "route_rollout_tf": 37.89164946432,
+              "route_total_tf": 123.57021990912
+            },
+            "AmortRouter_BiEnc": {
+              "rank": null,
+              "recall_1": null,
+              "recall_3": null,
+              "recall_5": null,
+              "recall_10": null,
+              "verify": {
+                "found_chain": null,
+                "best_candidate": [
+                  "P2",
+                  "P1"
+                ],
+                "nll_base": 1.3092637658119202,
+                "best_gain": 0.02234794696172071,
+                "best_rel_gain": 0.017069094513481757,
+                "best_wins": 4,
+                "accepted_rel15": false,
+                "verify_gen_tokens": 7170,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 102.572936448
+              },
+              "route_enc_tf": 1.255010045952,
+              "route_mlp_tf": 4.328706e-05,
+              "route_total_tf": 103.827989781012
+            },
+            "AmortRouter_Beam": {
+              "rank": null,
+              "recall_1": null,
+              "recall_3": null,
+              "recall_5": null,
+              "recall_10": null,
+              "verify": {
+                "found_chain": null,
+                "best_candidate": [
+                  "P2",
+                  "P1"
+                ],
+                "nll_base": 1.3092637658119202,
+                "best_gain": 0.02234794696172071,
+                "best_rel_gain": 0.017069094513481757,
+                "best_wins": 4,
+                "accepted_rel15": false,
+                "verify_gen_tokens": 5118,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 86.064727382016
+              },
+              "route_enc_tf": 1.255010045952,
+              "route_rollout_tf": 37.89164946432,
+              "route_mlp_tf": 0.00012459274,
+              "route_total_tf": 125.211511485028
+            },
+            "AmortRouter_Linear1Hop": {
+              "rank": null,
+              "recall_1": null,
+              "recall_3": null,
+              "recall_5": null,
+              "recall_10": null,
+              "verify": {
+                "found_chain": null,
+                "best_candidate": [
+                  "P1",
+                  "P3"
+                ],
+                "nll_base": 1.3092637658119202,
+                "best_gain": 0.03545393546422315,
+                "best_rel_gain": 0.02707929172868916,
+                "best_wins": 4,
+                "accepted_rel15": false,
+                "verify_gen_tokens": 5118,
+                "verify_mdl_tokens": 5580,
+                "verify_tf": 86.064727382016
+              },
+              "route_rollout_tf": 37.89164946432,
+              "route_mlp_tf": 3.2522272e-05,
+              "route_total_tf": 123.956409368608
+            }
+          },
+          "exhaustive_direct": null
+        }
+      },
+      "acquisition_benchmark": {}
+    }
+  },
+  "atomic_mean_acc": 0.87890625,
+  "atomic_compile_tf_total": 57686.69766090752,
+  "total_wall_s": 2177.5737176270004
+}
